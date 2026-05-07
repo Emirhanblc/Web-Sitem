@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --muted: #71717a;
+  --border: #18181b;
+  --border-subtle: #27272a;
+  --accent: #a1a1aa;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Background orb animations ──────────────────────────────────────── */
+@keyframes orb-float-1 {
+  0%,  100% { transform: translate(0px,   0px)   scale(1);    }
+  30%        { transform: translate(70px,  -50px) scale(1.06); }
+  65%        { transform: translate(-40px, 60px)  scale(0.96); }
+}
+
+@keyframes orb-float-2 {
+  0%,  100% { transform: translate(0px,   0px)   scale(1);    }
+  40%        { transform: translate(-90px, 70px)  scale(1.08); }
+  72%        { transform: translate(55px,  -35px) scale(0.94); }
+}
+
+@keyframes orb-float-3 {
+  0%,  100% { transform: translate(0px,  0px)   scale(1);    }
+  50%        { transform: translate(40px, 80px)  scale(1.04); }
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.bg-orb-1 {
+  width: 720px;
+  height: 720px;
+  top: -15%;
+  left: -5%;
+  background: radial-gradient(circle, rgba(67,56,202,0.10) 0%, rgba(99,102,241,0.04) 50%, transparent 70%);
+  animation: orb-float-1 28s ease-in-out infinite;
+}
+
+.bg-orb-2 {
+  width: 600px;
+  height: 600px;
+  bottom: 5%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(30,58,138,0.09) 0%, rgba(59,130,246,0.03) 50%, transparent 70%);
+  animation: orb-float-2 35s ease-in-out infinite;
+}
+
+.bg-orb-3 {
+  width: 480px;
+  height: 480px;
+  top: 45%;
+  left: 40%;
+  background: radial-gradient(circle, rgba(88,28,135,0.06) 0%, transparent 65%);
+  animation: orb-float-3 22s ease-in-out infinite;
+}
+
+::selection {
+  background: #27272a;
+  color: #fafafa;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* ─── Prose (blog) overrides ─────────────────────────────────────────── */
+.prose {
+  --tw-prose-body: #a1a1aa;           /* zinc-400  */
+  --tw-prose-headings: #ffffff;
+  --tw-prose-lead: #a1a1aa;
+  --tw-prose-links: #e4e4e7;          /* zinc-200  */
+  --tw-prose-bold: #fafafa;
+  --tw-prose-counters: #71717a;       /* zinc-500  */
+  --tw-prose-bullets: #3f3f46;        /* zinc-700  */
+  --tw-prose-hr: #27272a;             /* zinc-800  */
+  --tw-prose-quotes: #d4d4d8;         /* zinc-300  */
+  --tw-prose-quote-borders: #3f3f46;
+  --tw-prose-captions: #71717a;
+  --tw-prose-code: #e4e4e7;
+  --tw-prose-pre-code: #d4d4d8;
+  --tw-prose-pre-bg: #18181b;         /* zinc-900  */
+  --tw-prose-th-borders: #27272a;
+  --tw-prose-td-borders: #18181b;
+}
+
+.prose pre {
+  border: 1px solid #27272a;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+.prose code:not(pre code) {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  font-size: 0.875em;
+}
+
+.prose code:not(pre code)::before,
+.prose code:not(pre code)::after {
+  content: none;
+}
+
+.prose a {
+  text-decoration-color: #3f3f46;
+  text-underline-offset: 3px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+.prose a:hover {
+  color: #ffffff;
+  text-decoration-color: #71717a;
+}
