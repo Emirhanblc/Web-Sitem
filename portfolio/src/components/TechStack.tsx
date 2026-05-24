@@ -1,142 +1,78 @@
 "use client";
 
-import {
-  Brain,
-  Code2,
-  Database,
-  Activity,
-  FlaskConical,
-  Terminal,
-  Globe,
-  Palette,
-  type LucideIcon,
-} from "lucide-react";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useState } from "react";
+import { Search } from "lucide-react";
+import { FadeIn } from "./FadeIn";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-interface Tech {
-  label: string;
-  Icon: LucideIcon;
-}
-
-interface Category {
-  label: string;
-  eyebrow: string;
-  techs: Tech[];
-}
-
-const categories: Category[] = [
-  {
-    label: "Data & AI",
-    eyebrow: "Veri Bilimi ve Makine Öğrenmesi",
-    techs: [
-      { label: "Python",            Icon: Code2        },
-      { label: "Machine Learning",  Icon: Brain        },
-      { label: "NumPy",             Icon: Activity     },
-      { label: "Pandas",            Icon: Database     },
-      { label: "SciPy",             Icon: FlaskConical },
-    ],
-  },
-  {
-    label: "Systems & Web",
-    eyebrow: "Sistem ve Web Geliştirme",
-    techs: [
-      { label: "Linux (Ubuntu)", Icon: Terminal },
-      { label: "Next.js",        Icon: Globe    },
-      { label: "Tailwind CSS",   Icon: Palette  },
-    ],
-  },
+const skillsByCategory = [
+  ["Python", "Next.js", "React", "TypeScript", "C++"],
+  ["Pandas", "NumPy", "TensorFlow", "Scikit-learn", "SciPy"],
+  ["Git", "Docker", "Linux (Ubuntu)", "Vercel", "Figma"],
+  ["Problem Solving", "Technical Writing", "Team Leadership"],
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.06 } },
-};
-
-const EASE = [0.21, 0.47, 0.32, 0.98] as [number, number, number, number];
-
-const cardVariants = {
-  hidden:  { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
-};
-
-const badgeVariants = {
-  hidden:  { opacity: 0, y: 8 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } },
-};
-
 export function TechStack() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const { t } = useLanguage();
+  const s = t.stack;
+  const [query, setQuery] = useState("");
+
+  const filtered = s.categories
+    .map((cat, i) => ({
+      label: cat.label,
+      skills: skillsByCategory[i].filter((sk) =>
+        sk.toLowerCase().includes(query.toLowerCase())
+      ),
+    }))
+    .filter((cat) => cat.skills.length > 0);
 
   return (
-    <section id="stack" ref={ref} className="px-6 py-28">
-      <div className="mx-auto max-w-5xl">
+    <section id="stack" className="py-24 bg-gray-50 border-y border-gray-200">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <FadeIn>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-extrabold text-black mb-4">{s.title}</h2>
+            <p className="text-gray-600 text-lg">{s.subtitle}</p>
+          </div>
+        </FadeIn>
 
-        {/* Section header */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, ease: EASE }}
-        >
-          <p className="mb-3 text-xs font-medium uppercase tracking-widest text-zinc-600">
-            Teknik Yetkinlikler
-          </p>
-          <h2 className="text-2xl font-semibold tracking-tight text-white">
-            Tech Stack
-          </h2>
-          <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-400">
-            Güvenilir sistemler geliştirmek ve production ortamına taşımak için
-            kullandığım odaklı araç ve teknoloji seti.
-          </p>
-        </motion.div>
+        <FadeIn delay={0.05}>
+          <div className="relative mb-16 max-w-2xl mx-auto">
+            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <Search size={22} className="text-gray-400" />
+            </div>
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={s.searchPlaceholder}
+              className="block w-full pl-14 pr-4 py-4 border-2 border-gray-300 text-lg text-black placeholder-gray-500 focus:outline-none focus:border-black focus:ring-0 transition-colors bg-white"
+            />
+          </div>
+        </FadeIn>
 
-        {/* Category cards */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2"
-        >
-          {categories.map((cat) => (
-            <motion.div
-              key={cat.label}
-              variants={cardVariants}
-              className="flex flex-col rounded-xl border border-zinc-800 bg-zinc-900/30 p-6 backdrop-blur-md"
-            >
-              {/* Card header */}
-              <div className="mb-6">
-                <p className="text-xs font-medium uppercase tracking-widest text-zinc-600">
-                  {cat.eyebrow}
-                </p>
-                <h3 className="mt-1 text-base font-semibold tracking-tight text-zinc-100">
+        <div className="space-y-10 text-left max-w-3xl mx-auto">
+          {filtered.map((cat, i) => (
+            <FadeIn key={cat.label} delay={i * 0.07}>
+              <div className="flex flex-col sm:flex-row gap-4 border-b-2 border-gray-200 pb-8 last:border-b-0">
+                <h3 className="w-56 text-sm font-bold text-black uppercase tracking-wider pt-2 shrink-0">
                   {cat.label}
                 </h3>
+                <div className="flex flex-wrap gap-3">
+                  {cat.skills.map((skill) => (
+                    <span key={skill}
+                      className="inline-flex items-center px-4 py-2 text-sm font-bold border-2 border-black text-black hover:bg-black hover:text-white transition-colors cursor-default">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
-
-              {/* Badge grid — staggered */}
-              <motion.div
-                variants={containerVariants}
-                className="flex flex-wrap gap-2"
-              >
-                {cat.techs.map(({ label, Icon }) => (
-                  <motion.span
-                    key={label}
-                    variants={badgeVariants}
-                    className="group inline-flex cursor-default items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 py-2 text-sm text-zinc-400 transition-all duration-200 hover:scale-105 hover:border-zinc-700 hover:bg-zinc-800/70 hover:text-zinc-100 hover:shadow-[0_0_12px_rgba(255,255,255,0.04)]"
-                  >
-                    <Icon
-                      size={14}
-                      strokeWidth={1.75}
-                      className="flex-shrink-0 text-zinc-600 transition-colors duration-200 group-hover:text-zinc-300"
-                    />
-                    {label}
-                  </motion.span>
-                ))}
-              </motion.div>
-            </motion.div>
+            </FadeIn>
           ))}
-        </motion.div>
+          {filtered.length === 0 && (
+            <p className="text-center text-gray-400 py-8">{s.noResults}</p>
+          )}
+        </div>
       </div>
     </section>
   );

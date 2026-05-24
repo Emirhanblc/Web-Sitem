@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { BackgroundEffect } from "@/components/BackgroundEffect";
+import { Inter } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
@@ -35,13 +36,12 @@ export default function RootLayout({
   return (
     <html
       lang="tr"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="relative min-h-full bg-[#09090b] text-[#fafafa]">
-        <BackgroundEffect />
-        <div className="relative z-10">
+      <body className="relative min-h-full bg-white text-gray-900">
+        <LanguageProvider>
           {children}
-        </div>
+        </LanguageProvider>
       </body>
     </html>
   );

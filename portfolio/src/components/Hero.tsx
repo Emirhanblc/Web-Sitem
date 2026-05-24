@@ -2,123 +2,156 @@
 
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+
+const EASE = [0.21, 0.47, 0.32, 0.98] as const;
+
+function LinkedInIcon() {
+  return (
+    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+    </svg>
+  );
+}
+
+function GitHubIcon() {
+  return (
+    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+    </svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+    </svg>
+  );
+}
 
 export function Hero() {
+  const { t } = useLanguage();
+  const h = t.hero;
+
   return (
-    <section className="relative flex min-h-screen flex-col items-start justify-center overflow-hidden px-6 pt-24 pb-32">
+    <header className="relative bg-white overflow-hidden min-h-screen flex items-center pt-20">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
 
-      {/* Diffused radial glow — deep indigo, barely perceptible */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 select-none"
-      >
-        <div
-          style={{
-            position: "absolute",
-            top: "-10%",
-            left: "5%",
-            width: "680px",
-            height: "680px",
-            borderRadius: "50%",
-            background:
-              "radial-gradient(circle, rgba(79,70,229,0.09) 0%, rgba(99,102,241,0.04) 40%, transparent 70%)",
-            filter: "blur(40px)",
-          }}
-        />
+          {/* Left column */}
+          <div className="lg:col-span-7 relative z-10">
+
+            {/* Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.1, ease: EASE }}
+              className="inline-flex items-center gap-2.5 border-2 border-dashed border-gray-300 px-4 py-2 mb-5 bg-white"
+            >
+              <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#00e599]" />
+              <p className="text-xs font-semibold text-gray-800 tracking-wide">{h.badge}</p>
+            </motion.div>
+
+            {/* Heading */}
+            <motion.h1
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.18, ease: EASE }}
+              className="text-3xl tracking-tight font-extrabold text-black sm:text-4xl lg:text-5xl mb-5 leading-[1.15]"
+            >
+              {h.heading1}<br />
+              {h.heading2}<br />
+              <span className="text-gray-500">{h.heading3}</span>
+            </motion.h1>
+
+            {/* Description */}
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.26, ease: EASE }}
+              className="text-base text-gray-500 max-w-xl mb-7 leading-relaxed"
+            >
+              {h.description}
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.34, ease: EASE }}
+              className="flex flex-wrap items-center gap-5"
+            >
+              <div className="relative group inline-block">
+                <div className="absolute inset-0 bg-[#00e599] translate-x-1.5 translate-y-1.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                <a
+                  href="/#projects"
+                  className="relative inline-flex items-center justify-center px-6 py-3 border-2 border-black text-sm font-bold text-white bg-black transition-colors gap-2"
+                >
+                  {h.ctaProjects}
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+              <a
+                href="/cv.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center text-sm font-bold text-black hover:text-gray-600 transition-colors group gap-2"
+              >
+                <Download size={16} strokeWidth={2} className="group-hover:translate-y-0.5 transition-transform" />
+                {h.ctaCV}
+              </a>
+            </motion.div>
+
+            {/* Social links */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.42, ease: EASE }}
+              className="mt-8 flex items-center gap-4"
+            >
+              <span className="text-sm font-semibold text-gray-900">{h.findMe}</span>
+              <a href="https://www.linkedin.com/in/emirhan-talha-b-886b2b265/" target="_blank" rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-black hover:text-white hover:border-black transition-all">
+                <LinkedInIcon />
+              </a>
+              <a href="https://github.com/Emirhanblc" target="_blank" rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-black hover:text-white hover:border-black transition-all">
+                <GitHubIcon />
+              </a>
+              <a href="mailto:emirhan_balci@hotmail.com"
+                className="w-9 h-9 rounded-full flex items-center justify-center bg-[#00e599] border border-[#00e599] text-black">
+                <MailIcon />
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Right column — profile photo */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.65, delay: 0.25, ease: EASE }}
+            className="mt-12 lg:mt-0 lg:col-span-5"
+          >
+            <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
+              <svg className="absolute -top-6 -left-6 w-12 h-12 text-black z-20" fill="none" stroke="currentColor" strokeWidth={4} viewBox="0 0 24 24">
+                <path strokeLinecap="square" strokeLinejoin="miter" d="M3 12l4-4 4 4 4-4 4 4" />
+              </svg>
+              <div className="absolute -inset-3 bg-[#00e599] -skew-y-2 translate-x-5 translate-y-5 z-0" />
+              <div className="relative z-10 w-full h-[460px] border-4 border-black bg-gray-100 overflow-hidden">
+                <img
+                  src="/profile.png"
+                  alt="Emirhan Talha BALCI"
+                  className="w-full h-full object-cover object-[center_30%] scale-125"
+                />
+              </div>
+            </div>
+          </motion.div>
+
+        </div>
       </div>
-
-      <div className="relative mx-auto w-full max-w-5xl">
-        {/* Status badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="mb-10 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-3 py-1 backdrop-blur-sm"
-        >
-          <span className="relative flex h-2 w-2 items-center justify-center">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 duration-1000" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.7)]" />
-          </span>
-          <span className="text-xs tracking-wide text-zinc-400">
-            Staj &amp; İş Tekliflerine Açık
-          </span>
-        </motion.div>
-
-        {/* Heading */}
-        <motion.h1
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.18, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="text-5xl font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-6xl md:text-7xl"
-        >
-          Emirhan Talha BALCI.
-        </motion.h1>
-
-        {/* Subheading */}
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.26, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="mt-4 text-2xl font-medium tracking-[-0.02em] text-zinc-400 sm:text-3xl md:text-4xl"
-        >
-          Bilgisayar Mühendisliği Öğrencisi
-          <br />
-          <span className="text-zinc-300">&amp; AI Developer.</span>
-        </motion.p>
-
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.34, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="mt-8 max-w-xl text-base leading-relaxed text-zinc-400"
-        >
-          Machine Learning ve modern software engineering&apos;in kesişiminde
-          çalışarak data-driven ve scalable sistemler inşa ediyorum.
-          Karmaşık veriyi değer yaratan ürünlere dönüştürmeyi hedefliyorum.
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.42, ease: [0.21, 0.47, 0.32, 0.98] }}
-          className="mt-10 flex flex-wrap items-center gap-3"
-        >
-          <a
-            href="/#projects"
-            className="inline-flex h-10 items-center rounded-md bg-zinc-100 px-5 text-sm font-medium text-zinc-900 transition-colors hover:bg-white"
-          >
-            Projeleri İncele
-          </a>
-          <a
-            href="/cv.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 items-center gap-2 rounded-md border border-zinc-700 px-5 text-sm font-medium text-zinc-300 transition-colors hover:border-zinc-600 hover:text-zinc-100"
-          >
-            <Download size={13} strokeWidth={1.75} />
-            CV İndir
-          </a>
-          <a
-            href="https://github.com/Emirhanblc"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-10 items-center rounded-md border border-zinc-800 px-5 text-sm font-medium text-zinc-500 transition-colors hover:border-zinc-700 hover:text-zinc-300"
-          >
-            GitHub
-          </a>
-        </motion.div>
-
-        {/* Divider */}
-        <motion.div
-          initial={{ opacity: 0, scaleX: 0 }}
-          animate={{ opacity: 1, scaleX: 1 }}
-          transition={{ duration: 0.6, delay: 0.55, ease: [0.21, 0.47, 0.32, 0.98] }}
-          style={{ transformOrigin: "left" }}
-          className="mt-20 h-px w-full bg-zinc-800"
-        />
-      </div>
-    </section>
+    </header>
   );
 }

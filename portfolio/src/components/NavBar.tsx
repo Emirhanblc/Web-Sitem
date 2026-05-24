@@ -1,40 +1,83 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Code } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import type { Locale } from "@/lib/translations";
 
-const navLinks = [
-  { label: "Tech Stack", href: "/#stack" },
-  { label: "Projeler", href: "/#projects" },
-  { label: "Deneyim", href: "/#experience" },
-  { label: "Blog", href: "/blog" },
+const LOCALES: { code: Locale; label: string }[] = [
+  { code: "tr", label: "TR" },
+  { code: "en", label: "EN" },
+  { code: "de", label: "AL" },
 ];
 
 export function NavBar() {
+  const { t, locale, setLocale } = useLanguage();
+
+  const navLinks = [
+    { label: t.nav.home, href: "/" },
+    { label: t.nav.projects, href: "/#projects" },
+    { label: t.nav.experience, href: "/#experience" },
+    { label: t.nav.blog, href: "/blog" },
+  ];
+
   return (
     <motion.header
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.21, 0.47, 0.32, 0.98] }}
-      className="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.06] bg-zinc-950/70 backdrop-blur-md"
+      className="fixed top-0 left-0 right-0 z-50 border-b border-gray-100 bg-white/90 backdrop-blur-md"
     >
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a
-          href="#"
-          className="text-sm font-medium tracking-tight text-zinc-100 transition-colors hover:text-white"
-        >
-          ETB
+      <div className="mx-auto flex max-w-7xl h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Logo */}
+        <a href="/" className="flex items-center gap-2 text-xl font-extrabold text-black tracking-tight shrink-0">
+          <div className="w-8 h-8 rounded-full bg-[#00e599] flex items-center justify-center text-black">
+            <Code size={16} strokeWidth={2.5} />
+          </div>
+          Emirhan Talha BALCI
         </a>
-        <nav className="flex items-center gap-8">
+
+        {/* Center nav */}
+        <nav className="hidden lg:flex space-x-8 items-center absolute left-1/2 -translate-x-1/2">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-zinc-400 transition-colors hover:text-zinc-100"
+              className="text-sm font-medium text-gray-500 hover:text-black transition-colors"
             >
               {link.label}
             </a>
           ))}
         </nav>
+
+        {/* Right side — CTA + language switcher */}
+        <div className="flex items-center gap-8 shrink-0">
+          {/* Language buttons */}
+          <div className="flex items-center gap-1.5 border border-gray-200 rounded-full px-1.5 py-1">
+            {LOCALES.map(({ code, label }) => (
+              <button
+                key={code}
+                onClick={() => setLocale(code)}
+                className={`px-3 py-1 text-sm font-bold rounded-full transition-all ${
+                  locale === code
+                    ? "bg-[#00e599] text-black shadow-sm"
+                    : "text-gray-400 hover:text-black"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          {/* CTA */}
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-black hover:bg-gray-800 rounded-full transition-all group"
+          >
+            {t.nav.cta}
+            <span className="inline-block group-hover:translate-x-1 transition-transform">→</span>
+          </a>
+        </div>
       </div>
     </motion.header>
   );
