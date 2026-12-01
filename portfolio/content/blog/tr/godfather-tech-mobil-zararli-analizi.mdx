@@ -1,0 +1,257 @@
+---
+title: "182 Bankayı Hedef Alan Godfather Tech Analizi: AI Destekli Hedefleme ve Savunma"
+description: "Godfather Tech mobil bankacılık zararlısının AI destekli hedefleme yaklaşımını, Android saldırı yüzeyini ve RASP tabanlı savunma mimarisini inceliyoruz."
+date: "2026-12-01"
+tags: ["Mobil Güvenlik", "Android", "Yapay Zeka", "Blue Team"]
+translationKey: "godfather-tech-mobile-malware-analysis"
+published: true
+---
+
+Mobil bankacılık trojanları uzun yıllardır benzer bir şablonla çalışıyor: Kullanıcıya sosyal mühendislikle bir APK yükletiliyor, kritik izinler alınıyor ve finans uygulamalarının üzerine sahte giriş ekranları bindirilerek kimlik bilgileri çalınıyor.
+
+182 banka ve kripto para uygulamasını hedef aldığı bildirilen yeni nesil **Godfather Tech** vakası ise bu klasik yaklaşımın ötesine geçiyor. Zararlıyı sıradan bir bankacılık trojanından ayıran temel iddia, hedef seçiminde ve kurban değerlendirmesinde yapay zeka destekli mekanizmalardan yararlanması.
+
+<img
+  src="/images/godfather-tech-mobile-banking-malware.jpg"
+  alt="Godfather Tech mobil bankacılık zararlısının banka ve kripto para uygulamalarına yönelik AI destekli hedefleme mimarisi"
+  title="Godfather Tech mobil zararlı hedefleme ve saldırı mimarisi"
+  width="1024"
+  height="576"
+  loading="eager"
+  fetchPriority="high"
+/>
+
+Bu yazıda bu yaklaşımın saldırı zincirini nasıl değiştirdiğini, klasik tespit mekanizmalarını neden zorladığını ve Mobile AppSec ile Blue Team tarafında hangi teknik kontrollerin uygulanabileceğini inceliyoruz.
+
+<Callout type="warning" title="Atıf ve doğrulama notu">
+Hedef uygulama sayısı ve “AI destekli” sınıflandırması tehdit araştırmalarındaki teknik analizlerle doğrulanmalıdır. Pazarlama amaçlı AI etiketleri ile cihaz üzerinde gerçekten çalışan model tabanlı karar mekanizmalarını birbirinden ayırmak önemlidir.
+</Callout>
+
+## Saldırı mimarisi: Klasik trojanlardan farkı ne?
+
+Geleneksel Android bankacılık trojanları — eski Anubis, Cerberus ve Godfather varyantları gibi — bulaştıkları cihazlarda çoğunlukla deterministik bir akış izler:
+
+1. `QUERY_ALL_PACKAGES` izni veya benzeri yöntemlerle yüklü uygulamaları listeler.
+2. Komuta ve Kontrol (C2) sunucusundan hedef paket listesini alır.
+3. Bir eşleşme bulduğunda overlay saldırısını başlatır.
+4. SMS, bildirim ve tek kullanımlık parola verilerini toplamaya çalışır.
+
+Bu “herkese saldır” yaklaşımının saldırgan açısından önemli bir dezavantajı vardır: **yüksek gürültü**. Zararlı, güvenlik araştırmacısının emülatöründe veya kurumsal sandbox ortamında da aynı agresif davranışları gösterdiğinde kısa sürede analiz edilip imzalanabilir.
+
+### Dinamik kurban profilleme
+
+Godfather Tech’e atfedilen yaklaşımda zararlı, bulaştığı her cihazda hemen harekete geçmek yerine bir değerlendirme katmanı kullanıyor. Yüklü finans ve kripto uygulamalarının varlığı, kullanım izleri ve cihaz profilinden türetilen sinyaller bir araya getirilerek hedefin değeri tahmin ediliyor.
+
+Bu modelin saldırgana sağladığı olası avantajlar şunlardır:
+
+| Yetenek | Saldırgana sağladığı avantaj | Savunmadaki etkisi |
+| --- | --- | --- |
+| Dinamik profilleme | Yüksek değerli hedefleri seçer | Sabit tetikleyiciler yetersiz kalır |
+| Gecikmeli aktivasyon | Analiz sırasında pasif kalabilir | Sandbox false negative üretebilir |
+| Seçici C2 iletişimi | Altyapı gürültüsünü azaltır | Ağ göstergeleri daha seyrek görülür |
+| Ortam sınıflandırması | Emülatörleri dışlayabilir | Gerçekçi test profili gerekir |
+
+### Sandbox ve analizden kaçma
+
+Ortam bir test cihazı, temiz bir emülatör veya finansal açıdan değersiz bir profil olarak sınıflandırılırsa zararlı pasif kalabilir. Bu durum, kısa süreli dinamik analizlerde örneğin temiz olarak işaretlenmesi riskini artırır.
+
+Buradaki kritik değişim, zararlı davranışın artık yalnızca zamana veya tek bir sistem özelliğine değil, birden fazla sinyalin birleşimine bağlı olabilmesidir.
+
+### Operasyonel gizlilik
+
+Yalnızca seçilmiş hedeflerde etkinleşmek C2 altyapısının görünürlüğünü azaltabilir, tehdit istihbaratı ekiplerinin çalışan örnek toplamasını zorlaştırabilir ve göstergelerin ömrünü uzatabilir. Bu nedenle savunmanın yalnızca bilinen hash veya IP adreslerine dayanması yeterli değildir.
+
+## Android saldırı yüzeyi
+
+Hedefleme katmanı ne kadar gelişmiş olursa olsun, Android üzerinde veri çalmak için belirli sistem yeteneklerinin kötüye kullanılması gerekir.
+
+### AccessibilityService kötüye kullanımı
+
+Android’in erişilebilirlik API’leri, görme veya hareket engelli kullanıcıların cihazı kullanabilmesi için güçlü yetkiler sunar. Kötüye kullanıldığında zararlı:
+
+- Ekrandaki metinleri okuyabilir.
+- Kullanıcı adına butonlara basabilir.
+- İzin ekranlarını otomatik olarak yönlendirebilir.
+- Uygulamalar arasındaki geçişleri izleyebilir.
+
+Tek başına bir erişilebilirlik servisinin etkin olması zararlı davranış kanıtı değildir. Bankacılık uygulaması bu sinyali paket kaynağı, imza, overlay durumu ve oturum davranışı gibi başka risk göstergeleriyle birleştirmelidir.
+
+### Overlay ve tapjacking
+
+`SYSTEM_ALERT_WINDOW` yetkisi, diğer uygulamaların üzerinde pencere gösterilmesini sağlar. Kullanıcı gerçek bankacılık uygulamasını açtığında kötü amaçlı uygulama ön plandaki paket adını algılayıp benzer görünen bir giriş ekranını onun üzerine yerleştirebilir.
+
+Kullanıcı parolasını bankaya girdiğini düşünürken veri saldırganın kontrol ettiği forma iletilir. Tapjacking varyantlarında ise görünmez veya yanıltıcı katmanlar, kullanıcının istemediği bir işleme dokunmasına yol açar.
+
+### Bildirim ve SMS erişimi
+
+`NotificationListenerService`, `RECEIVE_SMS` ve ilgili izinler bildirim içeriği ile SMS tabanlı OTP kodlarının ele geçirilmesinde kullanılabilir. Bu nedenle SMS OTP, ele geçirilmiş bir cihazda bağımsız ve güvenilir ikinci faktör kabul edilmemelidir.
+
+## Mobil AppSec için RASP yaklaşımı
+
+“Kullanıcı bilinçli olsun ve mağaza dışından APK yüklemesin” önerisi tek başına bir güvenlik mimarisi değildir. Finans uygulaması, cihaz ortamının güvenilir olmadığını varsayan katmanlı kontroller uygulamalıdır.
+
+### Overlay ve tapjacking koruması
+
+Kritik `View` bileşenlerinde gizlenmiş pencere kaynaklı dokunmaları filtrelemek için aşağıdaki koruma etkinleştirilebilir:
+
+```kotlin
+binding.confirmTransferButton.filterTouchesWhenObscured = true
+
+binding.confirmTransferButton.setOnTouchListener { _, event ->
+    val obscured = event.flags and MotionEvent.FLAG_WINDOW_IS_OBSCURED != 0
+    val partiallyObscured =
+        event.flags and MotionEvent.FLAG_WINDOW_IS_PARTIALLY_OBSCURED != 0
+
+    if (obscured || partiallyObscured) {
+        securityTelemetry.report("obscured_touch_blocked")
+        true // Dokunmayı tüket ve işlemi durdur.
+    } else {
+        false
+    }
+}
+```
+
+Hassas ekranlarda ekran görüntüsü ve ekran kaydı riskini azaltmak için `FLAG_SECURE` kullanılabilir:
+
+```kotlin
+override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+
+    window.setFlags(
+        WindowManager.LayoutParams.FLAG_SECURE,
+        WindowManager.LayoutParams.FLAG_SECURE,
+    )
+}
+```
+
+<Callout type="info" title="Sınırları bilin">
+`FLAG_SECURE` ve obscured-touch kontrolleri faydalı savunma katmanlarıdır; ancak tek başlarına AccessibilityService otomasyonunu veya ele geçirilmiş cihazdaki tüm saldırıları engellemez.
+</Callout>
+
+### Aktif erişilebilirlik servislerini risk sinyali olarak kullanmak
+
+Uygulama, etkin servisleri `AccessibilityManager` üzerinden sorgulayabilir. Sonuç doğrudan engelleme kararı olarak değil, sunucu tarafındaki risk motoruna gönderilen sinyallerden biri olarak kullanılmalıdır:
+
+```kotlin
+fun enabledAccessibilityPackages(context: Context): Set<String> {
+    val manager = context.getSystemService(AccessibilityManager::class.java)
+
+    return manager
+        .getEnabledAccessibilityServiceList(
+            AccessibilityServiceInfo.FEEDBACK_ALL_MASK,
+        )
+        .mapNotNull { it.resolveInfo.serviceInfo.packageName }
+        .toSet()
+}
+```
+
+Erişilebilirlik kullanan meşru kullanıcıları dışlamamak için yalnızca bilinmeyen bir servis bulunduğu gerekçesiyle uygulamayı kapatmak doğru değildir. Paket imzası, yükleme kaynağı, talep edilen izinler ve işlem riski birlikte değerlendirilmelidir.
+
+### Play Integrity API ile bütünlük doğrulaması
+
+Play Integrity sonucu istemci üzerinde doğrulanmamalıdır. Uygulama, tek kullanımlık nonce ile aldığı token’ı backend’e iletmeli; backend token’ı Google tarafında doğruladıktan sonra karar vermelidir.
+
+```text
+Mobil uygulama
+  → Sunucudan tek kullanımlık nonce alır
+  → Integrity token üretir
+  → Token + nonce + işlem kimliğini backend'e gönderir
+
+Backend
+  → Token imzasını ve nonce eşleşmesini doğrular
+  → App integrity ve device integrity verdict'lerini kontrol eder
+  → Sonucu oturum riskiyle birleştirir
+  → İşleme izin verir, ek doğrulama ister veya işlemi engeller
+```
+
+Bu kontrol; yeniden paketleme, değiştirilmiş uygulama ve güvenilir olmayan cihaz sinyallerine karşı koruma sağlar. Yine de tek başına kullanıcı hesabının ele geçirilmesini önlemez.
+
+### Davranışsal biyometri ve işlem risk skoru
+
+Otomatik tıklamalar, olağan dışı kopyala-yapıştır akışları, yeni cihaz, yeni alıcı ve yüksek tutar gibi sinyaller oturum bazında birleştirilebilir. Karar mekanizması yalnızca cihaz üzerindeki kontrole bırakılmamalıdır.
+
+Örnek bir savunma akışı:
+
+1. Mobil istemci cihaz ve etkileşim telemetrisini toplar.
+2. Backend oturum ve işlem risk skorunu hesaplar.
+3. Orta riskte uygulama içi biyometrik onay ister.
+4. Yüksek riskte işlemi bekletir veya bağımsız kanal doğrulaması uygular.
+
+## SOC ve kurumsal savunma
+
+### İmza tabanlı tespitten davranışsal tespite geçiş
+
+Statik SHA-256 değerleri ve tekil C2 IP engellemeleri hızlı eskir. Mobil Tehdit Savunması (MTD) ve EDR kurallarında izin kombinasyonları ile çalışma zamanı davranışları birlikte değerlendirilmelidir.
+
+Örneğin sıradan bir yardımcı uygulamanın aynı anda aşağıdaki yetenekleri istemesi yüksek riskli bir bileşimdir:
+
+```text
+AccessibilityService
++ SYSTEM_ALERT_WINDOW
++ NotificationListenerService
++ RECEIVE_SMS
++ Paket keşfi
+= Yüksek riskli davranış kümesi
+```
+
+Bu kombinasyon tek başına kesin zararlı kararı vermek için yeterli olmayabilir; ancak inceleme ve kısıtlama için güçlü bir sinyaldir.
+
+### Gerçekçi sandbox profilleri
+
+Boş ve steril emülatörler, seçici çalışan zararlıların tespitinde yetersiz kalabilir. Analiz ortamları:
+
+- Gerçekçi kullanım geçmişi ve kişi listeleri,
+- Sahte fakat inandırıcı finans uygulaması paketleri,
+- Sensör ve kullanıcı etkileşimi izleri,
+- Farklı bölge, dil ve cihaz profilleri,
+- Uzatılmış bekleme ve tetikleyici senaryoları
+
+ile çeşitlendirilmelidir.
+
+Sandbox sonucu ikili “temiz/zararlı” kararı yerine güven seviyesiyle raporlanmalı; pasif kalmış örnekler statik analiz ve izin modeliyle birlikte değerlendirilmelidir.
+
+## Son kullanıcı için temel güvenlik hijyeni
+
+Android 13 ve sonrasındaki **Kısıtlı Ayarlar** özelliğini aşmak için manuel adımlar isteyen, dışarıdan yüklenmiş uygulamalara erişilebilirlik izni verilmemelidir.
+
+Google Play Protect etkin tutulmalı; bankacılık işlemlerinde mümkünse SMS OTP yerine FIDO2, passkey veya uygulama içi kriptografik işlem onayı kullanılmalıdır. Beklenmedik erişilebilirlik, bildirim erişimi veya ekran üzerinde gösterim izni talepleri ciddi risk işareti olarak görülmelidir.
+
+## Değerlendirme
+
+Godfather Tech vakası, yapay zekanın siber saldırılardaki rolünün daha inandırıcı oltalama metinleri üretmenin ötesine geçebileceğini gösteriyor. Model tabanlı veya çok sinyalli hedef seçimi, zararlı davranışın yalnızca değerli kurbanlarda açılmasına ve klasik analiz ortamlarında gizlenmesine yardımcı olabilir.
+
+Savunma tarafında etkili yaklaşım; kullanıcıyı suçlamak yerine mobil uygulamayı güvenilmeyen bir cihaz ortamında çalışıyormuş gibi tasarlamaktır. Overlay koruması, bütünlük doğrulaması, davranışsal risk analizi ve gerçekçi tehdit avcılığı birlikte uygulandığında Zero Trust ve RASP ilkeleri somut bir mobil güvenlik mimarisine dönüşür.
+
+## Teknik terimler sözlüğü
+
+### Overlay (Ekran Bindirme) saldırısı
+
+Saldırganın işletim sistemindeki pencere yöneticisi yeteneklerini veya izinlerini kullanarak meşru bir uygulamanın üzerine görünmez ya da birebir kopyalanmış sahte bir arayüz yerleştirmesidir. Kullanıcı girdilerini — parola ve kart bilgileri gibi — yakalamak amacıyla kullanılır. Android’de çoğunlukla `SYSTEM_ALERT_WINDOW` izniyle ilişkilidir.
+
+### RASP (Runtime Application Self-Protection)
+
+Uygulamanın çalışma zamanında kendi bütünlüğünü, belleğini ve çalıştığı cihaz ortamını aktif olarak analiz etmesini; saldırılara, tersine mühendisliğe veya manipülasyona karşı kendini gerçek zamanlı korumasını sağlayan dahili güvenlik teknolojisidir.
+
+### Accessibility Services (Erişilebilirlik Servisleri)
+
+Android’de engelli kullanıcıların cihazı kontrol edebilmesi için geliştirilen güçlü arka plan servisleridir. Kötü amaçlı yazılımlar bu servisleri ekrandaki verileri okumak, tıklamaları taklit etmek ve güvenlik izinlerini kullanıcı fark etmeden onaylatmak için kötüye kullanabilir.
+
+### Play Integrity API
+
+Google tarafından sağlanan; bir Android uygulamasının değiştirilip değiştirilmediğini, Google Play’den yüklenip yüklenmediğini ve cihazın belirli bütünlük kriterlerini karşılayıp karşılamadığını sunucu tarafında doğrulamaya yardımcı olan servistir.
+
+### Tapjacking
+
+Kullanıcının güvenli bir alana dokunduğunu düşünürken görünmez veya aldatıcı bir katman üzerinden farklı bir izne ya da işleme onay vermesine neden olan, dokunma olaylarının manipülasyonuna dayalı arayüz saldırısıdır.
+
+### C2 (Command and Control / Komuta Kontrol) sunucusu
+
+Saldırganların ele geçirilmiş cihazları uzaktan yönetmek, yeni komutlar göndermek ve cihazlardan çalınan SMS veya parola gibi verileri toplamak için kullandığı sunucu altyapısıdır.
+
+### Sandbox (Kum Havuzu)
+
+Zararlı yazılımların veya şüpheli kodların gerçek sisteme zarar vermeden izole bir sanal ortamda çalıştırılarak davranışlarının analiz edildiği güvenlik test ve gözlem alanıdır.
+
+### Obfuscation (Kod Karartma)
+
+Bir yazılımın işlevini değiştirmeden kaynak veya derlenmiş kodunu insanlar ve analiz araçları için anlaşılması zor hale getirme işlemidir. Meşru yazılımlarda fikrî mülkiyeti korumak, zararlı yazılımlarda ise analizi ve tersine mühendisliği geciktirmek amacıyla kullanılabilir.

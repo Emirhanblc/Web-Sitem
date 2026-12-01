@@ -2,6 +2,7 @@
 
 import { FadeIn } from "./FadeIn";
 import { useLanguage } from "@/contexts/LanguageContext";
+import Image from "next/image";
 
 const stack = [
   ["Python", "TensorFlow", "Pandas", "NumPy"],
@@ -56,7 +57,13 @@ export function Projects() {
           <FadeIn delay={0.05} className="lg:col-span-2">
             <div className="bg-white group border-2 border-transparent hover:border-black transition-all overflow-hidden flex flex-col shadow-sm h-full">
               <div className="h-72 sm:h-80 bg-gray-200 overflow-hidden relative border-b-2 border-transparent group-hover:border-black transition-all">
-                <img alt={p.items[0].name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src={images[0]} />
+                <Image
+                  alt={p.items[0].name}
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  src={images[0]}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 66vw"
+                />
               </div>
               <div className="p-8 sm:p-10 flex-1 flex flex-col">
                 <h3 className="text-3xl font-extrabold text-black mb-4 group-hover:text-[#00e599] transition-colors">{p.items[0].name}</h3>
@@ -94,7 +101,13 @@ export function Projects() {
           <FadeIn delay={0.1}>
             <div className="bg-white group border-2 border-transparent hover:border-black transition-all flex flex-col shadow-sm h-full">
               <div className="h-56 bg-gray-100 overflow-hidden relative border-b-2 border-transparent group-hover:border-black transition-all">
-                <img alt={p.items[1].name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src={images[1]} />
+                <Image
+                  alt={p.items[1].name}
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  src={images[1]}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                />
               </div>
               <div className="p-8 flex-1 flex flex-col">
                 <h3 className="text-2xl font-extrabold text-black mb-3 group-hover:text-[#00e599] transition-colors">{p.items[1].name}</h3>

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import "./globals.css";
+import "../globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -17,6 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.emirhantalhabalci.com"),
   title: "Emirhan Talha BALCI | Bilgisayar Mühendisliği & Yapay Zeka",
   description:
     "Kocaeli Üniversitesi Bilgisayar Mühendisliği öğrencisi. Yapay zeka, veri bilimi ve modern web teknolojileri üzerine çalışmalar yapıyorum.",
@@ -28,20 +28,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default function SiteLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="tr"
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="relative min-h-full bg-white text-gray-900">
-        <LanguageProvider>
-          {children}
-        </LanguageProvider>
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

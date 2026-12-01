@@ -107,3 +107,21 @@ body {
   color: #000000;
   text-decoration-color: #6b7280;
 }
+
+[data-rehype-pretty-code-figure] {
+  margin: 0;
+}
+
+[data-rehype-pretty-code-figure] code {
+  display: grid;
+  min-width: 100%;
+}
+
+[data-rehype-pretty-code-figure] [data-line] {
+  padding-inline: 1.25rem;
+}
+
+[data-rehype-pretty-code-figure] [data-highlighted-line] {
+  background: rgb(255 255 255 / 0.08);
+  border-left: 2px solid #00e599;
+}

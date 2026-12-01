@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
@@ -84,7 +86,7 @@ export function Hero() {
             >
               <div className="relative group inline-block">
                 <div className="absolute inset-0 bg-[#00e599] translate-x-1.5 translate-y-1.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-                <a
+                <Link
                   href="/#projects"
                   className="relative inline-flex items-center justify-center px-6 py-3 border-2 border-black text-sm font-bold text-white bg-black transition-colors gap-2"
                 >
@@ -92,7 +94,7 @@ export function Hero() {
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
-                </a>
+                </Link>
               </div>
               <a
                 href="/cv.pdf"
@@ -141,9 +143,12 @@ export function Hero() {
               </svg>
               <div className="absolute -inset-3 bg-[#00e599] -skew-y-2 translate-x-5 translate-y-5 z-0" />
               <div className="relative z-10 w-full h-[460px] border-4 border-black bg-gray-100 overflow-hidden">
-                <img
+                <Image
                   src="/profile.png"
                   alt="Emirhan Talha BALCI"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 384px, 520px"
                   className="w-full h-full object-cover object-[center_30%] scale-125"
                 />
               </div>

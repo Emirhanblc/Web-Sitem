@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Code } from "lucide-react";
+import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { Locale } from "@/lib/translations";
 
@@ -18,7 +19,7 @@ export function NavBar() {
     { label: t.nav.home, href: "/" },
     { label: t.nav.projects, href: "/#projects" },
     { label: t.nav.experience, href: "/#experience" },
-    { label: t.nav.blog, href: "/blog" },
+    { label: t.nav.blog, href: `/${locale}/blog` },
   ];
 
   return (
@@ -30,12 +31,12 @@ export function NavBar() {
     >
       <div className="mx-auto flex max-w-7xl h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <a href="/" className="flex items-center gap-2 text-xl font-extrabold text-black tracking-tight shrink-0">
+        <Link href="/" className="flex items-center gap-2 text-xl font-extrabold text-black tracking-tight shrink-0">
           <div className="w-8 h-8 rounded-full bg-[#00e599] flex items-center justify-center text-black">
             <Code size={16} strokeWidth={2.5} />
           </div>
           Emirhan Talha BALCI
-        </a>
+        </Link>
 
         {/* Center nav */}
         <nav className="hidden lg:flex space-x-8 items-center absolute left-1/2 -translate-x-1/2">

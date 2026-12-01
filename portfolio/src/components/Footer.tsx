@@ -21,14 +21,14 @@ function GitHubIcon() {
 }
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const f = t.footer;
   const nav = t.nav;
 
   const links = [
     { label: nav.projects, href: "/#projects" },
     { label: nav.experience, href: "/#experience" },
-    { label: nav.blog, href: "/blog" },
+    { label: nav.blog, href: `/${locale}/blog` },
     { label: nav.cta, href: "#contact" },
   ];
 
