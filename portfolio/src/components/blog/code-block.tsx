@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from "react";
 import { Check, Copy } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { readingCopy } from "@/lib/blog-reading";
 
 function nodeToText(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -22,7 +24,9 @@ export function CodeBlock({
   children,
   ...props
 }: ComponentPropsWithoutRef<"pre">) {
+  const { locale } = useLanguage();
   const [copied, setCopied] = useState(false);
+  const labels = readingCopy[locale];
   const code = nodeToText(children).replace(/\n$/, "");
   const child = Children.toArray(children).find(isValidElement);
   const childProps = child?.props as
@@ -34,23 +38,34 @@ export function CodeBlock({
     "text";
 
   async function copyCode() {
-    await navigator.clipboard.writeText(code);
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = code;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
     setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
+    window.setTimeout(() => setCopied(false), 2000);
   }
 
   return (
-    <div className="not-prose group relative my-7 overflow-hidden rounded-xl border border-zinc-800 bg-[#0b0f14] shadow-xl">
-      <div className="flex h-10 items-center justify-between border-b border-zinc-800 px-4 font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+    <div className="not-prose group relative my-7 overflow-hidden rounded-xl border border-zinc-800 bg-[#0D1117] text-zinc-100 shadow-xl">
+      <div className="flex h-11 items-center justify-between border-b border-zinc-800 bg-zinc-900/70 px-4 font-mono text-[11px] uppercase tracking-wider text-zinc-400">
         <span>{language}</span>
         <button
           type="button"
           onClick={copyCode}
           className="inline-flex items-center gap-1.5 rounded px-2 py-1 transition-colors hover:bg-white/10 hover:text-white"
-          aria-label={copied ? "Kopyalandı" : "Kodu kopyala"}
+          aria-label={copied ? labels.copied : labels.copy}
         >
           {copied ? <Check size={13} /> : <Copy size={13} />}
-          {copied ? "Kopyalandı" : "Copy"}
+          {copied ? labels.copied : labels.copy}
         </button>
       </div>
       <pre

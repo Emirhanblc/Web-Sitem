@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { ThemeProvider } from "@/components/theme-provider";
 import "../globals.css";
 
 const inter = Inter({
@@ -34,10 +35,13 @@ export default function SiteLayout({
   return (
     <html
       lang="tr"
+      suppressHydrationWarning
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="relative min-h-full bg-white text-gray-900">
-        <LanguageProvider>{children}</LanguageProvider>
+      <body className="relative min-h-full bg-white text-gray-900 dark:bg-[#0B0F14] dark:text-zinc-100">
+        <ThemeProvider>
+          <LanguageProvider>{children}</LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

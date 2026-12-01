@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #ffffff;
@@ -8,6 +9,15 @@
   --border: #e5e7eb;
   --border-subtle: #f3f4f6;
   --accent: #00e599;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0b0f14;
+  --foreground: #f4f4f5;
+  --muted: #a1a1aa;
+  --border: #27272a;
+  --border-subtle: #18181b;
 }
 
 @theme inline {
@@ -57,6 +67,14 @@ body {
   background: #9ca3af;
 }
 
+.dark ::-webkit-scrollbar-track {
+  background: #0b0f14;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+}
+
 /* ─── Prose (blog) overrides ─────────────────────────────────────────── */
 .prose {
   --tw-prose-body: #4b5563;
@@ -77,6 +95,23 @@ body {
   --tw-prose-td-borders: #f3f4f6;
 }
 
+.dark .prose {
+  --tw-prose-body: #d4d4d8;
+  --tw-prose-headings: #f4f4f5;
+  --tw-prose-lead: #a1a1aa;
+  --tw-prose-links: #34d399;
+  --tw-prose-bold: #f4f4f5;
+  --tw-prose-counters: #a1a1aa;
+  --tw-prose-bullets: #52525b;
+  --tw-prose-hr: #27272a;
+  --tw-prose-quotes: #d4d4d8;
+  --tw-prose-quote-borders: #3f3f46;
+  --tw-prose-captions: #a1a1aa;
+  --tw-prose-code: #6ee7b7;
+  --tw-prose-th-borders: #3f3f46;
+  --tw-prose-td-borders: #27272a;
+}
+
 .prose pre {
   border: 1px solid #e5e7eb;
   border-radius: 6px;
@@ -90,6 +125,12 @@ body {
   border-radius: 4px;
   padding: 0.15em 0.4em;
   font-size: 0.875em;
+}
+
+.dark .prose code:not(pre code) {
+  background: rgb(39 39 42 / 0.9);
+  border-color: #3f3f46;
+  color: #6ee7b7;
 }
 
 .prose code:not(pre code)::before,
@@ -106,6 +147,16 @@ body {
 .prose a:hover {
   color: #000000;
   text-decoration-color: #6b7280;
+}
+
+.dark .prose a:hover {
+  color: #6ee7b7;
+  text-decoration-color: #10b981;
+}
+
+.dark .blog-dot-pattern {
+  opacity: 0.45;
+  filter: invert(1);
 }
 
 [data-rehype-pretty-code-figure] {

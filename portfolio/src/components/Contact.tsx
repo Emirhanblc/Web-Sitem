@@ -25,7 +25,7 @@ export function Contact() {
   const titleLines = c.title.split("\n");
 
   return (
-    <section id="contact" className="py-24 bg-black text-white">
+    <section id="contact" className="py-24 bg-black text-white dark:bg-zinc-950">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
@@ -49,24 +49,24 @@ export function Contact() {
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <div className="bg-white p-10 lg:p-12 text-black relative">
+            <div className="bg-white p-10 lg:p-12 text-black relative dark:border dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
               <div className="absolute -top-4 -right-4 w-24 h-24 bg-[#00e599] -z-10" />
               <div className="absolute -bottom-4 -left-4 w-24 h-24 border-4 border-[#00e599] -z-10" />
-              <form action="mailto:emirhan_balci@hotmail.com" method="POST" encType="text/plain" className="space-y-6 bg-white">
+              <form action="mailto:emirhan_balci@hotmail.com" method="POST" encType="text/plain" className="space-y-6 bg-white dark:bg-zinc-900">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-bold text-black uppercase tracking-wider mb-2">{c.nameLabel}</label>
+                  <label htmlFor="name" className="block text-sm font-bold text-black uppercase tracking-wider mb-2 dark:text-zinc-100">{c.nameLabel}</label>
                   <input id="name" name="name" type="text" placeholder={c.namePlaceholder}
-                    className="block w-full border-b-2 border-gray-300 focus:border-black focus:outline-none py-3 px-0 text-black placeholder-gray-400 bg-transparent transition-colors" />
+                    className="block w-full border-b-2 border-gray-300 focus:border-black focus:outline-none py-3 px-0 text-black placeholder-gray-400 bg-transparent transition-colors dark:border-zinc-700 dark:text-zinc-100 dark:focus:border-emerald-500" />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-bold text-black uppercase tracking-wider mb-2">{c.emailLabel}</label>
+                  <label htmlFor="email" className="block text-sm font-bold text-black uppercase tracking-wider mb-2 dark:text-zinc-100">{c.emailLabel}</label>
                   <input id="email" name="email" type="email" placeholder={c.emailPlaceholder}
-                    className="block w-full border-b-2 border-gray-300 focus:border-black focus:outline-none py-3 px-0 text-black placeholder-gray-400 bg-transparent transition-colors" />
+                    className="block w-full border-b-2 border-gray-300 focus:border-black focus:outline-none py-3 px-0 text-black placeholder-gray-400 bg-transparent transition-colors dark:border-zinc-700 dark:text-zinc-100 dark:focus:border-emerald-500" />
                 </div>
                 <div>
-                  <label htmlFor="message" className="block text-sm font-bold text-black uppercase tracking-wider mb-2">{c.messageLabel}</label>
+                  <label htmlFor="message" className="block text-sm font-bold text-black uppercase tracking-wider mb-2 dark:text-zinc-100">{c.messageLabel}</label>
                   <textarea id="message" name="message" rows={4} placeholder={c.messagePlaceholder}
-                    className="block w-full border-b-2 border-gray-300 focus:border-black focus:outline-none py-3 px-0 text-black placeholder-gray-400 bg-transparent transition-colors resize-none" />
+                    className="block w-full border-b-2 border-gray-300 focus:border-black focus:outline-none py-3 px-0 text-black placeholder-gray-400 bg-transparent transition-colors resize-none dark:border-zinc-700 dark:text-zinc-100 dark:focus:border-emerald-500" />
                 </div>
                 <div className="pt-4">
                   <button type="submit"

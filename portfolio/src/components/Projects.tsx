@@ -35,17 +35,17 @@ export function Projects() {
   const p = t.projects;
 
   return (
-    <section id="projects" className="py-24 bg-gray-50 border-t border-gray-200">
+    <section id="projects" className="py-24 bg-gray-50 border-t border-gray-200 dark:border-zinc-800 dark:bg-zinc-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-16 pb-6 border-b-2 border-black">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-16 pb-6 border-b-2 border-black dark:border-zinc-700">
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">{p.eyebrow}</p>
-              <h2 className="text-4xl font-extrabold text-black mb-3">{p.title}</h2>
-              <p className="text-gray-600 text-lg">{p.subtitle}</p>
+              <h2 className="text-4xl font-extrabold text-black mb-3 dark:text-zinc-100">{p.title}</h2>
+              <p className="text-gray-600 text-lg dark:text-zinc-400">{p.subtitle}</p>
             </div>
             <a href={githubUrl} target="_blank" rel="noopener noreferrer"
-              className="mt-4 sm:mt-0 text-black font-bold text-base inline-flex items-center group hover:text-[#00e599] transition-colors gap-2">
+              className="mt-4 sm:mt-0 text-black font-bold text-base inline-flex items-center group hover:text-[#00e599] transition-colors gap-2 dark:text-zinc-100">
               {p.viewAll}
               <span className="transform group-hover:translate-x-2 transition-transform"><ArrowIcon /></span>
             </a>
@@ -55,7 +55,7 @@ export function Projects() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           {/* Large card */}
           <FadeIn delay={0.05} className="lg:col-span-2">
-            <div className="bg-white group border-2 border-transparent hover:border-black transition-all overflow-hidden flex flex-col shadow-sm h-full">
+            <div className="bg-white group border-2 border-transparent hover:border-black transition-all overflow-hidden flex flex-col shadow-sm h-full dark:border-zinc-800 dark:bg-zinc-900/80 dark:hover:border-emerald-500/40">
               <div className="h-72 sm:h-80 bg-gray-200 overflow-hidden relative border-b-2 border-transparent group-hover:border-black transition-all">
                 <Image
                   alt={p.items[0].name}
@@ -66,30 +66,30 @@ export function Projects() {
                 />
               </div>
               <div className="p-8 sm:p-10 flex-1 flex flex-col">
-                <h3 className="text-3xl font-extrabold text-black mb-4 group-hover:text-[#00e599] transition-colors">{p.items[0].name}</h3>
-                <p className="text-gray-600 text-lg mb-6 line-clamp-2">{p.items[0].description}</p>
+                <h3 className="text-3xl font-extrabold text-black mb-4 group-hover:text-[#00e599] transition-colors dark:text-zinc-100">{p.items[0].name}</h3>
+                <p className="text-gray-600 text-lg mb-6 line-clamp-2 dark:text-zinc-400">{p.items[0].description}</p>
                 <div className="flex flex-wrap gap-3 mb-6">
                   {stack[0].map((tech) => (
-                    <span key={tech} className="px-3 py-1 text-xs font-bold uppercase tracking-wider border border-gray-300 text-gray-800">{tech}</span>
+                    <span key={tech} className="px-3 py-1 text-xs font-bold uppercase tracking-wider border border-gray-300 text-gray-800 dark:border-zinc-700 dark:text-zinc-300">{tech}</span>
                   ))}
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 flex-1">
                   <div>
-                    <h4 className="text-sm font-bold text-black uppercase tracking-wider mb-2">{p.problemLabel}</h4>
-                    <p className="text-gray-600 text-sm">{p.items[0].problem}</p>
+                    <h4 className="text-sm font-bold text-black uppercase tracking-wider mb-2 dark:text-zinc-100">{p.problemLabel}</h4>
+                    <p className="text-gray-600 text-sm dark:text-zinc-400">{p.items[0].problem}</p>
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-black uppercase tracking-wider mb-2">{p.techLabel}</h4>
-                    <p className="text-gray-600 text-sm">{p.items[0].tech}</p>
+                    <h4 className="text-sm font-bold text-black uppercase tracking-wider mb-2 dark:text-zinc-100">{p.techLabel}</h4>
+                    <p className="text-gray-600 text-sm dark:text-zinc-400">{p.items[0].tech}</p>
                   </div>
                 </div>
-                <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-100">
+                <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-100 dark:border-zinc-800">
                   <a href={githubUrl} target="_blank" rel="noopener noreferrer"
                     className="inline-flex justify-center items-center gap-2 px-8 py-3 border-2 border-black text-sm font-bold text-white bg-black hover:bg-gray-800 transition-colors">
                     <GithubIcon /> {p.github}
                   </a>
                   <a href="#"
-                    className="inline-flex justify-center items-center px-8 py-3 border-2 border-gray-300 text-sm font-bold text-black hover:border-black transition-colors">
+                    className="inline-flex justify-center items-center px-8 py-3 border-2 border-gray-300 text-sm font-bold text-black hover:border-black transition-colors dark:border-zinc-700 dark:text-zinc-100 dark:hover:border-emerald-500">
                     {p.liveDemo}
                   </a>
                 </div>
@@ -99,7 +99,7 @@ export function Projects() {
 
           {/* Small card */}
           <FadeIn delay={0.1}>
-            <div className="bg-white group border-2 border-transparent hover:border-black transition-all flex flex-col shadow-sm h-full">
+            <div className="bg-white group border-2 border-transparent hover:border-black transition-all flex flex-col shadow-sm h-full dark:border-zinc-800 dark:bg-zinc-900/80 dark:hover:border-emerald-500/40">
               <div className="h-56 bg-gray-100 overflow-hidden relative border-b-2 border-transparent group-hover:border-black transition-all">
                 <Image
                   alt={p.items[1].name}
@@ -110,28 +110,28 @@ export function Projects() {
                 />
               </div>
               <div className="p-8 flex-1 flex flex-col">
-                <h3 className="text-2xl font-extrabold text-black mb-3 group-hover:text-[#00e599] transition-colors">{p.items[1].name}</h3>
-                <p className="text-gray-600 mb-5 line-clamp-3 text-sm">{p.items[1].description}</p>
+                <h3 className="text-2xl font-extrabold text-black mb-3 group-hover:text-[#00e599] transition-colors dark:text-zinc-100">{p.items[1].name}</h3>
+                <p className="text-gray-600 mb-5 line-clamp-3 text-sm dark:text-zinc-400">{p.items[1].description}</p>
                 <div className="flex flex-wrap gap-2 mb-6">
                   {stack[1].map((tech) => (
-                    <span key={tech} className="px-2 py-1 text-xs font-bold uppercase tracking-wider border border-gray-300 text-gray-800">{tech}</span>
+                    <span key={tech} className="px-2 py-1 text-xs font-bold uppercase tracking-wider border border-gray-300 text-gray-800 dark:border-zinc-700 dark:text-zinc-300">{tech}</span>
                   ))}
                 </div>
                 <div className="mb-4">
-                  <h4 className="text-sm font-bold text-black uppercase tracking-wider mb-1">{p.problemLabel}</h4>
-                  <p className="text-sm text-gray-600">{p.items[1].problem}</p>
+                  <h4 className="text-sm font-bold text-black uppercase tracking-wider mb-1 dark:text-zinc-100">{p.problemLabel}</h4>
+                  <p className="text-sm text-gray-600 dark:text-zinc-400">{p.items[1].problem}</p>
                 </div>
                 <div className="mb-8 flex-1">
-                  <h4 className="text-sm font-bold text-black uppercase tracking-wider mb-1">{p.techLabel}</h4>
-                  <p className="text-sm text-gray-600">{p.items[1].tech}</p>
+                  <h4 className="text-sm font-bold text-black uppercase tracking-wider mb-1 dark:text-zinc-100">{p.techLabel}</h4>
+                  <p className="text-sm text-gray-600 dark:text-zinc-400">{p.items[1].tech}</p>
                 </div>
-                <div className="mt-auto flex flex-col gap-3 pt-6 border-t border-gray-100">
+                <div className="mt-auto flex flex-col gap-3 pt-6 border-t border-gray-100 dark:border-zinc-800">
                   <a href={githubUrl} target="_blank" rel="noopener noreferrer"
                     className="inline-flex justify-center items-center gap-2 px-6 py-3 border-2 border-black text-sm font-bold text-white bg-black hover:bg-gray-800 transition-colors">
                     <GithubIcon /> {p.github}
                   </a>
                   <a href="#"
-                    className="inline-flex justify-center items-center px-6 py-3 border-2 border-gray-300 text-sm font-bold text-black hover:border-black transition-colors">
+                    className="inline-flex justify-center items-center px-6 py-3 border-2 border-gray-300 text-sm font-bold text-black hover:border-black transition-colors dark:border-zinc-700 dark:text-zinc-100 dark:hover:border-emerald-500">
                     {p.liveDemo}
                   </a>
                 </div>

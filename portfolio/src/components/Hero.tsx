@@ -37,7 +37,7 @@ export function Hero() {
   const h = t.hero;
 
   return (
-    <header className="relative bg-white overflow-hidden min-h-screen flex items-center pt-20">
+    <header className="relative bg-white overflow-hidden min-h-screen flex items-center pt-20 dark:bg-[#0B0F14]">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="lg:grid lg:grid-cols-12 lg:gap-12 items-center">
 
@@ -49,10 +49,10 @@ export function Hero() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.1, ease: EASE }}
-              className="inline-flex items-center gap-2.5 border-2 border-dashed border-gray-300 px-4 py-2 mb-5 bg-white"
+              className="inline-flex items-center gap-2.5 border-2 border-dashed border-gray-300 px-4 py-2 mb-5 bg-white dark:border-zinc-700 dark:bg-zinc-900/80"
             >
               <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[#00e599]" />
-              <p className="text-xs font-semibold text-gray-800 tracking-wide">{h.badge}</p>
+              <p className="text-xs font-semibold text-gray-800 tracking-wide dark:text-zinc-200">{h.badge}</p>
             </motion.div>
 
             {/* Heading */}
@@ -60,11 +60,11 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.18, ease: EASE }}
-              className="text-3xl tracking-tight font-extrabold text-black sm:text-4xl lg:text-5xl mb-5 leading-[1.15]"
+              className="text-3xl tracking-tight font-extrabold text-black sm:text-4xl lg:text-5xl mb-5 leading-[1.15] dark:text-zinc-100"
             >
               {h.heading1}<br />
               {h.heading2}<br />
-              <span className="text-gray-500">{h.heading3}</span>
+              <span className="text-gray-500 dark:text-zinc-400">{h.heading3}</span>
             </motion.h1>
 
             {/* Description */}
@@ -72,7 +72,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.26, ease: EASE }}
-              className="text-base text-gray-500 max-w-xl mb-7 leading-relaxed"
+              className="text-base text-gray-500 max-w-xl mb-7 leading-relaxed dark:text-zinc-400"
             >
               {h.description}
             </motion.p>
@@ -88,7 +88,7 @@ export function Hero() {
                 <div className="absolute inset-0 bg-[#00e599] translate-x-1.5 translate-y-1.5 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                 <Link
                   href="/#projects"
-                  className="relative inline-flex items-center justify-center px-6 py-3 border-2 border-black text-sm font-bold text-white bg-black transition-colors gap-2"
+                  className="relative inline-flex items-center justify-center px-6 py-3 border-2 border-black text-sm font-bold text-white bg-black transition-colors gap-2 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950"
                 >
                   {h.ctaProjects}
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -100,7 +100,7 @@ export function Hero() {
                 href="/cv.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center text-sm font-bold text-black hover:text-gray-600 transition-colors group gap-2"
+                className="inline-flex items-center text-sm font-bold text-black hover:text-gray-600 transition-colors group gap-2 dark:text-zinc-100 dark:hover:text-zinc-400"
               >
                 <Download size={16} strokeWidth={2} className="group-hover:translate-y-0.5 transition-transform" />
                 {h.ctaCV}
@@ -114,13 +114,13 @@ export function Hero() {
               transition={{ duration: 0.55, delay: 0.42, ease: EASE }}
               className="mt-8 flex items-center gap-4"
             >
-              <span className="text-sm font-semibold text-gray-900">{h.findMe}</span>
+              <span className="text-sm font-semibold text-gray-900 dark:text-zinc-200">{h.findMe}</span>
               <a href="https://www.linkedin.com/in/emirhan-talha-b-886b2b265/" target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-black hover:text-white hover:border-black transition-all">
+                className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-black hover:text-white hover:border-black transition-all dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-100 dark:hover:text-zinc-950">
                 <LinkedInIcon />
               </a>
               <a href="https://github.com/Emirhanblc" target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-black hover:text-white hover:border-black transition-all">
+                className="w-9 h-9 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-black hover:text-white hover:border-black transition-all dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-100 dark:hover:text-zinc-950">
                 <GitHubIcon />
               </a>
               <a href="mailto:emirhan_balci@hotmail.com"
@@ -138,11 +138,11 @@ export function Hero() {
             className="mt-12 lg:mt-0 lg:col-span-5"
           >
             <div className="relative mx-auto w-full max-w-sm lg:max-w-none">
-              <svg className="absolute -top-6 -left-6 w-12 h-12 text-black z-20" fill="none" stroke="currentColor" strokeWidth={4} viewBox="0 0 24 24">
+              <svg className="absolute -top-6 -left-6 w-12 h-12 text-black z-20 dark:text-zinc-100" fill="none" stroke="currentColor" strokeWidth={4} viewBox="0 0 24 24">
                 <path strokeLinecap="square" strokeLinejoin="miter" d="M3 12l4-4 4 4 4-4 4 4" />
               </svg>
               <div className="absolute -inset-3 bg-[#00e599] -skew-y-2 translate-x-5 translate-y-5 z-0" />
-              <div className="relative z-10 w-full h-[460px] border-4 border-black bg-gray-100 overflow-hidden">
+              <div className="relative z-10 w-full h-[460px] border-4 border-black bg-gray-100 overflow-hidden dark:border-zinc-100 dark:bg-zinc-900">
                 <Image
                   src="/profile.png"
                   alt="Emirhan Talha BALCI"

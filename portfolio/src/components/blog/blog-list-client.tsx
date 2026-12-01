@@ -88,7 +88,7 @@ function PostMeta({
   const text = copy[locale];
 
   return (
-    <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+    <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
       <time dateTime={post.date}>{localizedDate(post.date, locale)}</time>
       <span aria-hidden="true">•</span>
       <span>
@@ -139,7 +139,7 @@ export function BlogListClient({
 
   return (
     <>
-      <div className="mb-10 flex flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-white p-3 shadow-sm lg:flex-row lg:items-center">
+      <div className="mb-10 flex flex-col gap-3 rounded-2xl border border-zinc-200/80 bg-white p-3 shadow-sm lg:flex-row lg:items-center dark:border-zinc-800 dark:bg-zinc-900/80">
         <label className="relative block min-w-0 lg:w-80 lg:shrink-0">
           <Search
             size={17}
@@ -151,12 +151,12 @@ export function BlogListClient({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={text.search}
-            className="h-11 w-full rounded-xl border border-zinc-200 bg-[#FAFAFA] pl-10 pr-4 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+            className="h-11 w-full rounded-xl border border-zinc-200 bg-[#FAFAFA] pl-10 pr-4 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500"
           />
         </label>
 
         <div
-          className="hidden h-7 w-px bg-zinc-200 lg:block"
+          className="hidden h-7 w-px bg-zinc-200 lg:block dark:bg-zinc-700"
           aria-hidden="true"
         />
         <div className="flex flex-wrap gap-2" aria-label="Tags">
@@ -165,8 +165,8 @@ export function BlogListClient({
             onClick={() => setTag(null)}
             className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-all duration-200 ${
               tag === null
-                ? "border-zinc-950 bg-zinc-950 text-white shadow-sm"
-                : "border-transparent text-zinc-600 hover:border-zinc-200 hover:bg-zinc-50 hover:text-zinc-950"
+                ? "border-zinc-950 bg-zinc-950 text-white shadow-sm dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300"
+                : "border-transparent text-zinc-600 hover:border-zinc-200 hover:bg-zinc-50 hover:text-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
             }`}
           >
             {text.all}
@@ -183,8 +183,8 @@ export function BlogListClient({
               onClick={() => setTag(item)}
               className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-semibold transition-all duration-200 ${
                 tag === item
-                  ? "border-zinc-950 bg-zinc-950 text-white shadow-sm"
-                  : "border-transparent text-zinc-600 hover:border-emerald-200 hover:bg-emerald-50/60 hover:text-emerald-800"
+                  ? "border-zinc-950 bg-zinc-950 text-white shadow-sm dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300"
+                  : "border-transparent text-zinc-600 hover:border-emerald-200 hover:bg-emerald-50/60 hover:text-emerald-800 dark:text-zinc-400 dark:hover:border-emerald-500/30 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-400"
               }`}
             >
               {item}
@@ -199,7 +199,7 @@ export function BlogListClient({
       </div>
 
       {filteredPosts.length === 0 ? (
-        <p className="rounded-2xl border border-zinc-200 bg-white py-16 text-center text-zinc-500">
+        <p className="rounded-2xl border border-zinc-200 bg-white py-16 text-center text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400">
           {text.empty}
         </p>
       ) : (
@@ -210,7 +210,7 @@ export function BlogListClient({
               className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
               aria-label={featuredPost.title}
             >
-              <article className="grid overflow-hidden rounded-2xl border border-zinc-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-xl hover:shadow-emerald-500/5 lg:grid-cols-12">
+              <article className="grid overflow-hidden rounded-2xl border border-zinc-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-xl hover:shadow-emerald-500/5 lg:grid-cols-12 dark:border-zinc-800 dark:bg-zinc-900/80">
                 <div className="lg:col-span-7">
                   <PostCover post={featuredPost} featured />
                 </div>
@@ -222,22 +222,22 @@ export function BlogListClient({
                     {featuredPost.tags.map((item) => (
                       <span
                         key={item}
-                        className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-800"
+                        className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400"
                       >
                         {item}
                       </span>
                     ))}
                   </div>
-                  <h2 className="text-2xl font-black leading-tight tracking-tight text-zinc-950 transition-colors duration-300 group-hover:text-emerald-700 sm:text-3xl">
+                  <h2 className="text-2xl font-black leading-tight tracking-tight text-zinc-950 transition-colors duration-300 group-hover:text-emerald-700 sm:text-3xl dark:text-zinc-100 dark:group-hover:text-emerald-400">
                     {featuredPost.title}
                   </h2>
-                  <p className="mt-4 line-clamp-3 text-sm leading-7 text-zinc-600 sm:text-base">
+                  <p className="mt-4 line-clamp-3 text-sm leading-7 text-zinc-600 sm:text-base dark:text-zinc-400">
                     {featuredPost.description}
                   </p>
                   <div className="mt-6">
                     <PostMeta post={featuredPost} locale={locale} />
                   </div>
-                  <span className="mt-8 inline-flex items-center gap-2 self-start text-sm font-bold text-zinc-950 lg:mt-auto lg:self-end">
+                  <span className="mt-8 inline-flex items-center gap-2 self-start text-sm font-bold text-zinc-950 lg:mt-auto lg:self-end dark:text-zinc-100">
                     {text.read}
                     <ArrowRight
                       aria-hidden="true"
@@ -259,26 +259,26 @@ export function BlogListClient({
                   className="group block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
                   aria-label={post.title}
                 >
-                  <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-xl hover:shadow-emerald-500/5">
+                  <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-xl hover:shadow-emerald-500/5 dark:border-zinc-800 dark:bg-zinc-900/80">
                     <PostCover post={post} />
                     <div className="flex flex-1 flex-col p-6">
                       <div className="mb-4 flex flex-wrap gap-2">
                         {post.tags.map((item) => (
                           <span
                             key={item}
-                            className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-800"
+                            className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400"
                           >
                             {item}
                           </span>
                         ))}
                       </div>
-                      <h2 className="text-xl font-extrabold leading-snug text-zinc-950 transition-colors duration-300 group-hover:text-emerald-700">
+                      <h2 className="text-xl font-extrabold leading-snug text-zinc-950 transition-colors duration-300 group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-400">
                         {post.title}
                       </h2>
-                      <p className="mt-3 line-clamp-3 flex-1 text-sm leading-6 text-zinc-600">
+                      <p className="mt-3 line-clamp-3 flex-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
                         {post.description}
                       </p>
-                      <div className="mt-6 border-t border-zinc-100 pt-5">
+                      <div className="mt-6 border-t border-zinc-100 pt-5 dark:border-zinc-800">
                         <PostMeta post={post} locale={locale} />
                       </div>
                     </div>

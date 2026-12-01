@@ -69,6 +69,7 @@ export function extractHeadings(content: string): TocHeading[] {
   return Array.from(content.matchAll(/^(##|###)\s+(.+)$/gm), ([, marks, raw]) => {
     const text = raw
       .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/<[^>]*>/g, "")
       .replace(/[*_`~]/g, "")
       .trim();
 

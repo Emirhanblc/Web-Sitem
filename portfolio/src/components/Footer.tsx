@@ -33,53 +33,53 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-white border-t border-gray-100 pt-20 pb-10">
+    <footer className="bg-white border-t border-gray-100 pt-20 pb-10 dark:border-zinc-800 dark:bg-[#0B0F14]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
 
             <div className="space-y-6">
-              <div className="flex items-center gap-2 text-xl font-extrabold text-black tracking-tight">
+              <div className="flex items-center gap-2 text-xl font-extrabold text-black tracking-tight dark:text-zinc-100">
                 <div className="w-7 h-7 rounded-full bg-[#00e599] flex items-center justify-center text-black">
                   <Code size={14} strokeWidth={2.5} />
                 </div>
                 Portfolio.Academic
               </div>
-              <p className="text-gray-500 text-sm leading-relaxed max-w-xs">{f.description}</p>
+              <p className="text-gray-500 text-sm leading-relaxed max-w-xs dark:text-zinc-400">{f.description}</p>
             </div>
 
             <div>
-              <h4 className="text-xs font-bold text-black uppercase tracking-widest mb-6">{f.links}</h4>
+              <h4 className="text-xs font-bold text-black uppercase tracking-widest mb-6 dark:text-zinc-100">{f.links}</h4>
               <ul className="space-y-4">
                 {links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className="text-sm text-gray-500 hover:text-[#00e599] transition-colors">{link.label}</a>
+                    <a href={link.href} className="text-sm text-gray-500 hover:text-[#00e599] transition-colors dark:text-zinc-400">{link.label}</a>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div>
-              <h4 className="text-xs font-bold text-black uppercase tracking-widest mb-6">{f.contact}</h4>
+              <h4 className="text-xs font-bold text-black uppercase tracking-widest mb-6 dark:text-zinc-100">{f.contact}</h4>
               <ul className="space-y-4">
                 <li>
-                  <a href="mailto:emirhan_balci@hotmail.com" className="text-sm text-gray-500 hover:text-[#00e599] transition-colors break-all">
+                  <a href="mailto:emirhan_balci@hotmail.com" className="text-sm text-gray-500 hover:text-[#00e599] transition-colors break-all dark:text-zinc-400">
                     emirhan_balci@hotmail.com
                   </a>
                 </li>
-                <li className="text-sm text-gray-500">Kocaeli Üniversitesi, TR</li>
+                <li className="text-sm text-gray-500 dark:text-zinc-400">Kocaeli Üniversitesi, TR</li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-xs font-bold text-black uppercase tracking-widest mb-6">{f.follow}</h4>
+              <h4 className="text-xs font-bold text-black uppercase tracking-widest mb-6 dark:text-zinc-100">{f.follow}</h4>
               <div className="flex gap-4">
                 <a href="https://www.linkedin.com/in/emirhan-talha-b-886b2b265/" target="_blank" rel="noopener noreferrer"
-                  className="w-10 h-10 border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all text-gray-600">
+                  className="w-10 h-10 border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all text-gray-600 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-100 dark:hover:text-zinc-950">
                   <LinkedInIcon />
                 </a>
                 <a href="https://github.com/Emirhanblc" target="_blank" rel="noopener noreferrer"
-                  className="w-10 h-10 border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all text-gray-600">
+                  className="w-10 h-10 border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all text-gray-600 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-100 dark:hover:text-zinc-950">
                   <GitHubIcon />
                 </a>
               </div>
@@ -88,13 +88,13 @@ export function Footer() {
           </div>
         </FadeIn>
 
-        <div className="pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4 dark:border-zinc-800">
           <p className="text-xs text-gray-400 font-medium">
             &copy; {new Date().getFullYear()} Emirhan Talha BALCI. {f.copyright}
           </p>
           <div className="flex items-center gap-6">
-            <a href="#" className="text-xs font-bold text-black hover:text-[#00e599] transition-colors">{f.privacy}</a>
-            <a href="#" className="text-xs font-bold text-black hover:text-[#00e599] transition-colors">{f.terms}</a>
+            <a href="#" className="text-xs font-bold text-black hover:text-[#00e599] transition-colors dark:text-zinc-300">{f.privacy}</a>
+            <a href="#" className="text-xs font-bold text-black hover:text-[#00e599] transition-colors dark:text-zinc-300">{f.terms}</a>
           </div>
         </div>
       </div>

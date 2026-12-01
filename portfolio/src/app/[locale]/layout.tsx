@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { ThemeProvider } from "@/components/theme-provider";
 import {
   getTranslationRoutes,
   isBlogLocale,
@@ -45,17 +46,20 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
+      suppressHydrationWarning
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="relative min-h-full bg-white text-gray-900">
-        <LanguageProvider
-          key={locale}
-          initialLocale={locale as Locale}
-          localeRouting
-          translationRoutes={getTranslationRoutes()}
-        >
-          {children}
-        </LanguageProvider>
+      <body className="relative min-h-full bg-white text-gray-900 dark:bg-[#0B0F14] dark:text-zinc-100">
+        <ThemeProvider>
+          <LanguageProvider
+            key={locale}
+            initialLocale={locale as Locale}
+            localeRouting
+            translationRoutes={getTranslationRoutes()}
+          >
+            {children}
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

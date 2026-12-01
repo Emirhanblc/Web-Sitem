@@ -92,11 +92,11 @@ export default async function BlogPage({ params }: PageProps) {
   return (
     <>
       <NavBar />
-      <main className="min-h-screen bg-[#FAFAFA] pb-28 pt-20">
+      <main className="min-h-screen bg-[#FAFAFA] pb-28 pt-20 dark:bg-[#0B0F14]">
         <header className="relative overflow-hidden pb-16 pt-16 sm:pb-20 sm:pt-24">
           <div
             aria-hidden="true"
-            className="absolute inset-0"
+            className="blog-dot-pattern absolute inset-0"
             style={{
               backgroundImage:
                 "radial-gradient(circle, rgba(24,24,27,0.13) 1px, transparent 1px)",
@@ -110,10 +110,10 @@ export default async function BlogPage({ params }: PageProps) {
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-emerald-600">
               {copy.eyebrow}
             </p>
-            <h1 className="text-4xl font-black tracking-tight text-black sm:text-6xl">
+            <h1 className="text-4xl font-black tracking-tight text-black sm:text-6xl dark:text-zinc-100">
               {copy.title}
             </h1>
-            <p className="mt-5 text-lg leading-8 text-gray-600">
+            <p className="mt-5 text-lg leading-8 text-gray-600 dark:text-zinc-400">
               {copy.description}
             </p>
             </div>

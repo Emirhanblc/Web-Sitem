@@ -34,11 +34,11 @@ Hedef uygulama sayısı ve “AI destekli” sınıflandırması tehdit araştı
 Geleneksel Android bankacılık trojanları — eski Anubis, Cerberus ve Godfather varyantları gibi — bulaştıkları cihazlarda çoğunlukla deterministik bir akış izler:
 
 1. `QUERY_ALL_PACKAGES` izni veya benzeri yöntemlerle yüklü uygulamaları listeler.
-2. Komuta ve Kontrol (C2) sunucusundan hedef paket listesini alır.
-3. Bir eşleşme bulduğunda overlay saldırısını başlatır.
+2. <Term id="c2">Komuta ve Kontrol (C2)</Term> sunucusundan hedef paket listesini alır.
+3. Bir eşleşme bulduğunda <Term id="overlay">overlay</Term> saldırısını başlatır.
 4. SMS, bildirim ve tek kullanımlık parola verilerini toplamaya çalışır.
 
-Bu “herkese saldır” yaklaşımının saldırgan açısından önemli bir dezavantajı vardır: **yüksek gürültü**. Zararlı, güvenlik araştırmacısının emülatöründe veya kurumsal sandbox ortamında da aynı agresif davranışları gösterdiğinde kısa sürede analiz edilip imzalanabilir.
+Bu “herkese saldır” yaklaşımının saldırgan açısından önemli bir dezavantajı vardır: **yüksek gürültü**. Zararlı, güvenlik araştırmacısının emülatöründe veya kurumsal <Term id="sandbox">sandbox</Term> ortamında da aynı agresif davranışları gösterdiğinde kısa sürede analiz edilip imzalanabilir.
 
 ### Dinamik kurban profilleme
 
@@ -59,6 +59,10 @@ Ortam bir test cihazı, temiz bir emülatör veya finansal açıdan değersiz bi
 
 Buradaki kritik değişim, zararlı davranışın artık yalnızca zamana veya tek bir sistem özelliğine değil, birden fazla sinyalin birleşimine bağlı olabilmesidir.
 
+<Callout type="danger">
+AI destekli ortam sınıflandırması, zararlının steril analiz profillerinde bilinçli olarak pasif kalmasına yol açabilir. Tek bir kısa sandbox çalışmasını “temiz” kararı için yeterli görmek, seçici aktivasyon kullanan örneklerde kritik bir false negative riskidir.
+</Callout>
+
 ### Operasyonel gizlilik
 
 Yalnızca seçilmiş hedeflerde etkinleşmek C2 altyapısının görünürlüğünü azaltabilir, tehdit istihbaratı ekiplerinin çalışan örnek toplamasını zorlaştırabilir ve göstergelerin ömrünü uzatabilir. Bu nedenle savunmanın yalnızca bilinen hash veya IP adreslerine dayanması yeterli değildir.
@@ -67,7 +71,7 @@ Yalnızca seçilmiş hedeflerde etkinleşmek C2 altyapısının görünürlüğ�
 
 Hedefleme katmanı ne kadar gelişmiş olursa olsun, Android üzerinde veri çalmak için belirli sistem yeteneklerinin kötüye kullanılması gerekir.
 
-### AccessibilityService kötüye kullanımı
+### <Term id="accessibilityservice">AccessibilityService</Term> kötüye kullanımı
 
 Android’in erişilebilirlik API’leri, görme veya hareket engelli kullanıcıların cihazı kullanabilmesi için güçlü yetkiler sunar. Kötüye kullanıldığında zararlı:
 
@@ -78,7 +82,7 @@ Android’in erişilebilirlik API’leri, görme veya hareket engelli kullanıc�
 
 Tek başına bir erişilebilirlik servisinin etkin olması zararlı davranış kanıtı değildir. Bankacılık uygulaması bu sinyali paket kaynağı, imza, overlay durumu ve oturum davranışı gibi başka risk göstergeleriyle birleştirmelidir.
 
-### Overlay ve tapjacking
+### Overlay ve <Term id="tapjacking">tapjacking</Term>
 
 `SYSTEM_ALERT_WINDOW` yetkisi, diğer uygulamaların üzerinde pencere gösterilmesini sağlar. Kullanıcı gerçek bankacılık uygulamasını açtığında kötü amaçlı uygulama ön plandaki paket adını algılayıp benzer görünen bir giriş ekranını onun üzerine yerleştirebilir.
 
@@ -88,7 +92,7 @@ Kullanıcı parolasını bankaya girdiğini düşünürken veri saldırganın ko
 
 `NotificationListenerService`, `RECEIVE_SMS` ve ilgili izinler bildirim içeriği ile SMS tabanlı OTP kodlarının ele geçirilmesinde kullanılabilir. Bu nedenle SMS OTP, ele geçirilmiş bir cihazda bağımsız ve güvenilir ikinci faktör kabul edilmemelidir.
 
-## Mobil AppSec için RASP yaklaşımı
+## Mobil AppSec için <Term id="rasp">RASP</Term> yaklaşımı
 
 “Kullanıcı bilinçli olsun ve mağaza dışından APK yüklemesin” önerisi tek başına bir güvenlik mimarisi değildir. Finans uygulaması, cihaz ortamının güvenilir olmadığını varsayan katmanlı kontroller uygulamalıdır.
 
@@ -97,7 +101,7 @@ Kullanıcı parolasını bankaya girdiğini düşünürken veri saldırganın ko
 Kritik `View` bileşenlerinde gizlenmiş pencere kaynaklı dokunmaları filtrelemek için aşağıdaki koruma etkinleştirilebilir:
 
 ```kotlin
-binding.confirmTransferButton.filterTouchesWhenObscured = true
+binding.confirmTransferButton.setFilterTouchesWhenObscured(true)
 
 binding.confirmTransferButton.setOnTouchListener { _, event ->
     val obscured = event.flags and MotionEvent.FLAG_WINDOW_IS_OBSCURED != 0
@@ -149,7 +153,7 @@ fun enabledAccessibilityPackages(context: Context): Set<String> {
 
 Erişilebilirlik kullanan meşru kullanıcıları dışlamamak için yalnızca bilinmeyen bir servis bulunduğu gerekçesiyle uygulamayı kapatmak doğru değildir. Paket imzası, yükleme kaynağı, talep edilen izinler ve işlem riski birlikte değerlendirilmelidir.
 
-### Play Integrity API ile bütünlük doğrulaması
+### <Term id="play-integrity-api">Play Integrity API</Term> ile bütünlük doğrulaması
 
 Play Integrity sonucu istemci üzerinde doğrulanmamalıdır. Uygulama, tek kullanımlık nonce ile aldığı token’ı backend’e iletmeli; backend token’ı Google tarafında doğruladıktan sonra karar vermelidir.
 
@@ -223,6 +227,10 @@ Google Play Protect etkin tutulmalı; bankacılık işlemlerinde mümkünse SMS 
 Godfather Tech vakası, yapay zekanın siber saldırılardaki rolünün daha inandırıcı oltalama metinleri üretmenin ötesine geçebileceğini gösteriyor. Model tabanlı veya çok sinyalli hedef seçimi, zararlı davranışın yalnızca değerli kurbanlarda açılmasına ve klasik analiz ortamlarında gizlenmesine yardımcı olabilir.
 
 Savunma tarafında etkili yaklaşım; kullanıcıyı suçlamak yerine mobil uygulamayı güvenilmeyen bir cihaz ortamında çalışıyormuş gibi tasarlamaktır. Overlay koruması, bütünlük doğrulaması, davranışsal risk analizi ve gerçekçi tehdit avcılığı birlikte uygulandığında Zero Trust ve RASP ilkeleri somut bir mobil güvenlik mimarisine dönüşür.
+
+<Callout type="tip">
+Savunmayı tek bir istemci kontrolüne bağlamayın: obscured-touch filtreleme ve `FLAG_SECURE` kontrollerini Play Integrity doğrulaması, sunucu tarafı işlem risk skoru, davranışsal telemetri ve gerçekçi sandbox profilleriyle birlikte uygulayın.
+</Callout>
 
 ## Teknik terimler sözlüğü
 
