@@ -15,19 +15,19 @@ const pageCopy = {
     eyebrow: "Yazılar",
     title: "Teknik Blog",
     description:
-      "Yapay zeka, makine öğrenmesi ve modern web mühendisliği üzerine uygulamalı notlar.",
+      "Siber güvenlik, yapay zeka ve modern yazılım mühendisliği üzerine uygulamalı analizler ve teknik notlar.",
   },
   en: {
     eyebrow: "Articles",
     title: "Technical Blog",
     description:
-      "Practical notes on artificial intelligence, machine learning, and modern web engineering.",
+      "Practical analyses and technical notes on cybersecurity, artificial intelligence, and modern software engineering.",
   },
   de: {
     eyebrow: "Artikel",
     title: "Technischer Blog",
     description:
-      "Praxisnahe Beiträge über künstliche Intelligenz, maschinelles Lernen und moderne Webentwicklung.",
+      "Praxisnahe Analysen und technische Notizen zu Cybersicherheit, künstlicher Intelligenz und moderner Softwareentwicklung.",
   },
 } as const;
 
@@ -82,6 +82,8 @@ export default async function BlogPage({ params }: PageProps) {
     updatedAt: post.updatedAt,
     tags: post.tags,
     translationKey: post.translationKey,
+    coverImage: post.coverImage,
+    featured: post.featured,
     published: post.published,
     readingTime: post.readingTime,
     readingMinutes: post.readingMinutes,
@@ -90,9 +92,21 @@ export default async function BlogPage({ params }: PageProps) {
   return (
     <>
       <NavBar />
-      <main className="min-h-screen bg-white pb-28 pt-36">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <header className="mb-12 max-w-3xl">
+      <main className="min-h-screen bg-[#FAFAFA] pb-28 pt-20">
+        <header className="relative overflow-hidden pb-16 pt-16 sm:pb-20 sm:pt-24">
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle, rgba(24,24,27,0.13) 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
+              maskImage:
+                "linear-gradient(to bottom, black 0%, black 35%, transparent 100%)",
+            }}
+          />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl">
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-emerald-600">
               {copy.eyebrow}
             </p>
@@ -102,7 +116,10 @@ export default async function BlogPage({ params }: PageProps) {
             <p className="mt-5 text-lg leading-8 text-gray-600">
               {copy.description}
             </p>
-          </header>
+            </div>
+          </div>
+        </header>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <BlogListClient posts={posts} locale={locale} />
         </div>
       </main>

@@ -21,6 +21,8 @@ export const frontmatterSchema = z.object({
     .optional(),
   tags: z.array(z.string().min(1)).min(1),
   translationKey: z.string().min(1),
+  coverImage: z.string().startsWith("/").optional(),
+  featured: z.boolean().default(false),
   published: z.boolean().default(true),
 });
 
