@@ -49,7 +49,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="relative min-h-full bg-white text-gray-900 dark:bg-[#0B0F14] dark:text-zinc-100">
+      <body className="relative min-h-full bg-[#FAFAFA] text-zinc-900 dark:bg-[#0B0F14] dark:text-zinc-100">
         <ThemeProvider>
           <LanguageProvider
             key={locale}

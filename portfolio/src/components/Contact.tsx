@@ -25,23 +25,25 @@ export function Contact() {
   const titleLines = c.title.split("\n");
 
   return (
-    <section id="contact" className="py-24 bg-black text-white dark:bg-zinc-950">
+    <section id="contact" className="border-t border-zinc-200/80 bg-[#FAFAFA] py-24 text-zinc-950 dark:border-zinc-800 dark:bg-[#0B0F14] dark:text-zinc-50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
           <FadeIn>
             <div className="flex flex-col justify-center">
-              <h2 className="text-5xl font-extrabold mb-6 leading-tight">
-                {titleLines[0]}<br />{titleLines[1]}<span className="text-[#00e599]">.</span>
+              <h2 className="mb-6 text-5xl font-bold leading-tight tracking-tight">
+                {titleLines[0]}<br />{titleLines[1]}<span className="text-emerald-500">.</span>
               </h2>
-              <p className="text-gray-400 text-lg mb-10 max-w-md">{c.subtitle}</p>
-              <div className="flex items-center gap-6">
+              <p className="mb-10 max-w-md text-lg text-zinc-600 dark:text-zinc-400">{c.subtitle}</p>
+              <div className="flex items-center gap-3">
                 <a href="https://www.linkedin.com/in/emirhan-talha-b-886b2b265/" target="_blank" rel="noopener noreferrer"
-                  className="w-12 h-12 rounded-full border-2 border-gray-700 flex items-center justify-center text-white hover:bg-[#00e599] hover:border-[#00e599] hover:text-black transition-all">
+                  aria-label="LinkedIn"
+                  className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-emerald-500/50 hover:text-emerald-500 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400">
                   <LinkedInIcon />
                 </a>
                 <a href="mailto:emirhan_balci@hotmail.com"
-                  className="w-12 h-12 rounded-full border-2 border-gray-700 flex items-center justify-center text-white hover:bg-[#00e599] hover:border-[#00e599] hover:text-black transition-all">
+                  aria-label="E-posta"
+                  className="flex h-12 w-12 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-emerald-500/50 hover:text-emerald-500 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400">
                   <MailIcon />
                 </a>
               </div>
@@ -49,28 +51,27 @@ export function Contact() {
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <div className="bg-white p-10 lg:p-12 text-black relative dark:border dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-[#00e599] -z-10" />
-              <div className="absolute -bottom-4 -left-4 w-24 h-24 border-4 border-[#00e599] -z-10" />
-              <form action="mailto:emirhan_balci@hotmail.com" method="POST" encType="text/plain" className="space-y-6 bg-white dark:bg-zinc-900">
+            <div className="relative rounded-2xl border border-zinc-200/80 bg-white p-8 shadow-xl shadow-zinc-950/5 sm:p-10 lg:p-12 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-100 dark:shadow-black/20">
+              <div aria-hidden className="pointer-events-none absolute -inset-10 -z-10 rounded-full bg-emerald-500/5 blur-3xl" />
+              <form action="mailto:emirhan_balci@hotmail.com" method="POST" encType="text/plain" className="space-y-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-bold text-black uppercase tracking-wider mb-2 dark:text-zinc-100">{c.nameLabel}</label>
                   <input id="name" name="name" type="text" placeholder={c.namePlaceholder}
-                    className="block w-full border-b-2 border-gray-300 focus:border-black focus:outline-none py-3 px-0 text-black placeholder-gray-400 bg-transparent transition-colors dark:border-zinc-700 dark:text-zinc-100 dark:focus:border-emerald-500" />
+                    className="block w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-zinc-950 transition-colors placeholder:text-zinc-400 focus:border-emerald-500/60 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-zinc-700 dark:bg-zinc-950/60 dark:text-zinc-100 dark:placeholder:text-zinc-500" />
                 </div>
                 <div>
                   <label htmlFor="email" className="block text-sm font-bold text-black uppercase tracking-wider mb-2 dark:text-zinc-100">{c.emailLabel}</label>
                   <input id="email" name="email" type="email" placeholder={c.emailPlaceholder}
-                    className="block w-full border-b-2 border-gray-300 focus:border-black focus:outline-none py-3 px-0 text-black placeholder-gray-400 bg-transparent transition-colors dark:border-zinc-700 dark:text-zinc-100 dark:focus:border-emerald-500" />
+                    className="block w-full rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-zinc-950 transition-colors placeholder:text-zinc-400 focus:border-emerald-500/60 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-zinc-700 dark:bg-zinc-950/60 dark:text-zinc-100 dark:placeholder:text-zinc-500" />
                 </div>
                 <div>
                   <label htmlFor="message" className="block text-sm font-bold text-black uppercase tracking-wider mb-2 dark:text-zinc-100">{c.messageLabel}</label>
                   <textarea id="message" name="message" rows={4} placeholder={c.messagePlaceholder}
-                    className="block w-full border-b-2 border-gray-300 focus:border-black focus:outline-none py-3 px-0 text-black placeholder-gray-400 bg-transparent transition-colors resize-none dark:border-zinc-700 dark:text-zinc-100 dark:focus:border-emerald-500" />
+                    className="block w-full resize-none rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-zinc-950 transition-colors placeholder:text-zinc-400 focus:border-emerald-500/60 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-zinc-700 dark:bg-zinc-950/60 dark:text-zinc-100 dark:placeholder:text-zinc-500" />
                 </div>
                 <div className="pt-4">
                   <button type="submit"
-                    className="w-full flex justify-center items-center gap-2 py-4 px-8 border-2 border-black text-base font-bold text-white bg-black hover:bg-gray-800 transition-colors">
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-8 py-4 text-base font-semibold text-zinc-950 shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-400">
                     {c.submit}
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />

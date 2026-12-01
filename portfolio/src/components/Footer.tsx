@@ -33,7 +33,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-white border-t border-gray-100 pt-20 pb-10 dark:border-zinc-800 dark:bg-[#0B0F14]">
+    <footer className="border-t border-zinc-200/80 bg-[#FAFAFA] pb-10 pt-20 dark:border-zinc-800 dark:bg-[#0B0F14]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
@@ -75,11 +75,13 @@ export function Footer() {
               <h4 className="text-xs font-bold text-black uppercase tracking-widest mb-6 dark:text-zinc-100">{f.follow}</h4>
               <div className="flex gap-4">
                 <a href="https://www.linkedin.com/in/emirhan-talha-b-886b2b265/" target="_blank" rel="noopener noreferrer"
-                  className="w-10 h-10 border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all text-gray-600 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-100 dark:hover:text-zinc-950">
+                  aria-label="LinkedIn"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-emerald-500/50 hover:text-emerald-500 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400">
                   <LinkedInIcon />
                 </a>
                 <a href="https://github.com/Emirhanblc" target="_blank" rel="noopener noreferrer"
-                  className="w-10 h-10 border border-gray-200 flex items-center justify-center hover:bg-black hover:text-white hover:border-black transition-all text-gray-600 dark:border-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-100 dark:hover:text-zinc-950">
+                  aria-label="GitHub"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-emerald-500/50 hover:text-emerald-500 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400">
                   <GitHubIcon />
                 </a>
               </div>

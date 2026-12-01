@@ -28,12 +28,12 @@ export function BlogSection({
   const posts = postsByLocale[locale];
 
   return (
-    <section className="py-24 bg-white dark:bg-[#0B0F14]">
+    <section className="border-t border-zinc-200/80 bg-white py-24 dark:border-zinc-800 dark:bg-[#0B0F14]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
-          <div className="flex justify-between items-end mb-16 pb-6 border-b-2 border-black dark:border-zinc-700">
-            <h2 className="text-4xl font-extrabold text-black dark:text-zinc-100">{b.title}</h2>
-            <a href={`/${locale}/blog`} className="text-black font-bold text-base inline-flex items-center hover:text-[#00e599] transition-colors gap-2 dark:text-zinc-100">
+          <div className="mb-12 flex items-end justify-between border-b border-zinc-200 pb-6 dark:border-zinc-800">
+            <h2 className="text-4xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">{b.title}</h2>
+            <a href={`/${locale}/blog`} className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-700 transition-colors hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400">
               {b.viewAll} <ArrowIcon />
             </a>
           </div>
@@ -42,13 +42,13 @@ export function BlogSection({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {posts.map((post, i) => (
             <FadeIn key={post.title} delay={i * 0.08}>
-              <article className="group relative flex flex-col h-full border-2 border-gray-200 p-8 hover:border-black transition-colors dark:border-zinc-800 dark:bg-zinc-900/80 dark:hover:border-emerald-500/40">
-                <div className="absolute top-0 left-0 w-full h-1 bg-[#00e599] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-                <h3 className="text-2xl font-extrabold text-black mb-4 dark:text-zinc-100">{post.title}</h3>
-                <p className="text-gray-600 text-base mb-8 flex-1 leading-relaxed dark:text-zinc-400">{post.description}</p>
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-xl hover:shadow-emerald-500/5 dark:border-zinc-800 dark:bg-zinc-900/80">
+                <div className="absolute left-0 top-0 h-0.5 w-full origin-left scale-x-0 bg-emerald-500 transition-transform group-hover:scale-x-100" />
+                <h3 className="mb-4 text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">{post.title}</h3>
+                <p className="mb-8 flex-1 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">{post.description}</p>
                 <div>
                   <a href={`/${locale}/blog/${post.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-black border-b-2 border-black pb-1 hover:text-[#00e599] hover:border-[#00e599] transition-colors dark:border-zinc-400 dark:text-zinc-100">
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-800 transition-colors hover:text-emerald-600 dark:text-zinc-200 dark:hover:text-emerald-400">
                     {b.readArticle} <ArrowIcon size={14} />
                   </a>
                 </div>

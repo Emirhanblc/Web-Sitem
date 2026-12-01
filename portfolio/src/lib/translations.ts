@@ -11,11 +11,11 @@ export const translations = {
     },
     hero: {
       badge: "OPEN TO WORK",
-      heading1: "Kocaeli Üniversitesi'nde",
-      heading2: "Bilgisayar Mühendisliği okuyorum;",
-      heading3: "AI ve Next.js'e odaklanıyorum.",
+      heading1: "Kocaeli Üniversitesi'nde Bilgisayar Mühendisliği okuyorum;",
+      heading2: "Siber Güvenlik ve Yapay Zeka",
+      heading3: "odaklı sistemler geliştiriyorum.",
       description:
-        "Machine Learning ve modern software engineering'in kesişiminde çalışarak data-driven ve scalable sistemler inşa ediyorum.",
+        "Ağ güvenliği, yapay zeka destekli anomali tespiti ve modern yazılım mühendisliği kesişiminde ölçeklenebilir çözümler inşa ediyorum.",
       ctaProjects: "Projeleri İnceleyin",
       ctaCV: "CV İndir",
       findMe: "Beni bul:",
@@ -143,11 +143,11 @@ export const translations = {
     },
     hero: {
       badge: "OPEN TO WORK",
-      heading1: "Computer Engineering student",
-      heading2: "at Kocaeli University;",
-      heading3: "focused on AI and Next.js.",
+      heading1: "I study Computer Engineering at Kocaeli University;",
+      heading2: "building systems focused on",
+      heading3: "Cybersecurity and Artificial Intelligence.",
       description:
-        "Building data-driven and scalable systems at the intersection of Machine Learning and modern software engineering.",
+        "I build scalable solutions at the intersection of network security, AI-powered anomaly detection, and modern software engineering.",
       ctaProjects: "View Projects",
       ctaCV: "Download CV",
       findMe: "Find me on:",
@@ -275,11 +275,11 @@ export const translations = {
     },
     hero: {
       badge: "OPEN TO WORK",
-      heading1: "Informatikstudent an der",
-      heading2: "Universität Kocaeli;",
-      heading3: "Fokus auf KI und Next.js.",
+      heading1: "Ich studiere Informatik an der Universität Kocaeli;",
+      heading2: "und entwickle Systeme mit Fokus auf",
+      heading3: "Cybersicherheit und Künstliche Intelligenz.",
       description:
-        "Ich entwickle datengetriebene und skalierbare Systeme an der Schnittstelle von Machine Learning und moderner Softwareentwicklung.",
+        "Ich entwickle skalierbare Lösungen an der Schnittstelle von Netzwerksicherheit, KI-gestützter Anomalieerkennung und moderner Softwareentwicklung.",
       ctaProjects: "Projekte ansehen",
       ctaCV: "Lebenslauf herunterladen",
       findMe: "Finde mich auf:",

@@ -27,12 +27,12 @@ export function TechStack() {
     .filter((cat) => cat.skills.length > 0);
 
   return (
-    <section id="stack" className="py-24 bg-gray-50 border-y border-gray-200 dark:border-zinc-800 dark:bg-[#0B0F14]">
+    <section id="stack" className="border-y border-zinc-200/80 bg-white py-24 dark:border-zinc-800 dark:bg-[#0B0F14]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <FadeIn>
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-extrabold text-black mb-4 dark:text-zinc-100">{s.title}</h2>
-            <p className="text-gray-600 text-lg dark:text-zinc-400">{s.subtitle}</p>
+            <h2 className="mb-4 text-4xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">{s.title}</h2>
+            <p className="text-lg text-zinc-600 dark:text-zinc-400">{s.subtitle}</p>
           </div>
         </FadeIn>
 
@@ -46,7 +46,7 @@ export function TechStack() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={s.searchPlaceholder}
-              className="block w-full pl-14 pr-4 py-4 border-2 border-gray-300 text-lg text-black placeholder-gray-500 focus:outline-none focus:border-black focus:ring-0 transition-colors bg-white dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-500"
+              className="block w-full rounded-xl border border-zinc-200 bg-white py-4 pl-14 pr-4 text-lg text-zinc-950 shadow-sm transition-colors placeholder:text-zinc-400 focus:border-emerald-500/60 focus:outline-none focus:ring-4 focus:ring-emerald-500/10 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-100 dark:placeholder:text-zinc-500"
             />
           </div>
         </FadeIn>
@@ -54,14 +54,14 @@ export function TechStack() {
         <div className="space-y-10 text-left max-w-3xl mx-auto">
           {filtered.map((cat, i) => (
             <FadeIn key={cat.label} delay={i * 0.07}>
-              <div className="flex flex-col sm:flex-row gap-4 border-b-2 border-gray-200 pb-8 last:border-b-0 dark:border-zinc-800">
+              <div className="flex flex-col gap-4 border-b border-zinc-200 pb-8 last:border-b-0 sm:flex-row dark:border-zinc-800">
                 <h3 className="w-56 text-sm font-bold text-black uppercase tracking-wider pt-2 shrink-0 dark:text-zinc-100">
                   {cat.label}
                 </h3>
                 <div className="flex flex-wrap gap-3">
                   {cat.skills.map((skill) => (
                     <span key={skill}
-                      className="inline-flex items-center px-4 py-2 text-sm font-bold border-2 border-black text-black hover:bg-black hover:text-white transition-colors cursor-default dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-emerald-500 dark:hover:bg-emerald-500/10 dark:hover:text-emerald-400">
+                      className="inline-flex cursor-default items-center rounded-full border border-zinc-200 bg-zinc-50 px-4 py-2 text-sm font-medium text-zinc-700 transition-colors hover:border-emerald-500/40 hover:bg-emerald-500/10 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:text-emerald-400">
                       {skill}
                     </span>
                   ))}
